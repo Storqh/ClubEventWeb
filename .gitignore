@@ -1,0 +1,20 @@
+# Visual Studio and .NET build outputs
+.vs/
+**/bin/
+**/obj/
+**/*.user
+**/*.suo
+
+# Local configuration and credentials
+.env
+.env.*
+**/appsettings.Development.json
+**/*.pubxml.user
+**/*secrets*.json
+
+# Uploaded user content and local databases
+**/wwwroot/uploads/avatars/
+**/wwwroot/uploads/avatars/**
+*.db
+*.mdf
+*.ldf

@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Quản lý sự kiện câu lạc bộ";
+    ViewData["TitleEn"] = "Club event management";
+}
+
+<section class="home-hero">
+    <div class="hero-copy">
+        <span class="eyebrow"><i class="fa-solid fa-sparkles me-2"></i><span class="lang-vi">NỀN TẢNG SỰ KIỆN CÂU LẠC BỘ</span><span class="lang-en" style="display:none;">CLUB EVENT PLATFORM</span></span>
+        <h1><span class="lang-vi">Tổ chức sự kiện.<br /><span class="hero-highlight">Kết nối cộng đồng.</span></span><span class="lang-en" style="display:none;">Plan events.<br /><span class="hero-highlight">Build community.</span></span></h1>
+        <p><span class="lang-vi">Quản lý sự kiện, đăng ký tham gia và check-in dễ dàng trong một không gian tập trung.</span><span class="lang-en" style="display:none;">Manage events, registrations, and check-ins in one simple place.</span></p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+            <a asp-controller="Attendee" asp-action="Index" class="btn btn-primary btn-lg">
+                <i class="fa-solid fa-ticket me-2"></i><span class="lang-vi">Khám phá sự kiện</span><span class="lang-en" style="display:none;">Explore events</span>
+            </a>
+            <a asp-controller="Events" asp-action="Index" class="btn btn-outline-primary btn-lg">
+                <i class="fa-solid fa-arrow-right me-2"></i><span class="lang-vi">Trang quản lý</span><span class="lang-en" style="display:none;">Management</span>
+            </a>
+        </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-calendar"><i class="fa-solid fa-calendar-days"></i></div>
+        <div class="hero-chip chip-top"><i class="fa-solid fa-users"></i><span class="lang-vi">Cộng đồng</span><span class="lang-en" style="display:none;">Community</span></div>
+        <div class="hero-chip chip-bottom"><i class="fa-solid fa-circle-check"></i><span class="lang-vi">Check-in nhanh</span><span class="lang-en" style="display:none;">Quick check-in</span></div>
+    </div>
+</section>
+
+<section class="home-features" aria-label="Tính năng" data-label-vi="Tính năng" data-label-en="Features">
+    <article class="feature-item">
+        <span class="feature-icon icon-purple"><i class="fa-solid fa-calendar-plus"></i></span>
+        <div><h2><span class="lang-vi">Tạo sự kiện</span><span class="lang-en" style="display:none;">Create events</span></h2><p><span class="lang-vi">Lên kế hoạch và quản lý thông tin sự kiện tập trung.</span><span class="lang-en" style="display:none;">Plan and manage event details in one place.</span></p></div>
+    </article>
+    <article class="feature-item">
+        <span class="feature-icon icon-blue"><i class="fa-solid fa-user-plus"></i></span>
+        <div><h2><span class="lang-vi">Đăng ký thuận tiện</span><span class="lang-en" style="display:none;">Easy registration</span></h2><p><span class="lang-vi">Giúp sinh viên tìm sự kiện và đăng ký nhanh chóng.</span><span class="lang-en" style="display:none;">Help students discover and register for events quickly.</span></p></div>
+    </article>
+    <article class="feature-item">
+        <span class="feature-icon icon-green"><i class="fa-solid fa-clipboard-check"></i></span>
+        <div><h2><span class="lang-vi">Check-in rõ ràng</span><span class="lang-en" style="display:none;">Simple check-in</span></h2><p><span class="lang-vi">Theo dõi danh sách tham dự ngay tại sự kiện.</span><span class="lang-en" style="display:none;">Keep track of attendees at the event.</span></p></div>
+    </article>
+</section>

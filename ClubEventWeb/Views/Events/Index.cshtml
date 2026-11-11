@@ -1,0 +1,122 @@
+@model EventsDashboardViewModel
+
+@{
+    ViewData["Title"] = "Quản lý sự kiện";
+    ViewData["TitleEn"] = "Event management";
+}
+
+<div class="container-fluid px-4 mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 events-page-header">
+        <div>
+            <h2 class="fw-bold text-dark dark-text">
+                <i class="fa-solid fa-calendar-check text-primary me-2"></i>
+                <span class="lang-vi">Quản Lý Sự Kiện Câu Lạc Bộ</span>
+                <span class="lang-en" style="display:none;">Club Event Management Dashboard</span>
+            </h2>
+            <p class="text-muted m-0">
+                <span class="lang-vi">Hệ thống giám sát và điểm danh sự kiện thời gian thực</span>
+                <span class="lang-en" style="display:none;">Real-time event monitoring & check-in system</span>
+            </p>
+        </div>
+        @if (User.IsInRole(AppRoles.Admin))
+        {
+            <div>
+                <a asp-action="Create" class="btn btn-primary btn-lg">
+                    <i class="fa-solid fa-plus-circle me-1"></i>
+                    <span class="lang-vi">Thêm Sự Kiện Mới</span>
+                    <span class="lang-en" style="display:none;">Create New Event</span>
+                </a>
+            </div>
+        }
+    </div>
+
+    <div class="row g-3 mb-4 dashboard-stats">
+        <div class="col-6 col-xl-3"><div class="stat-card"><span class="stat-icon icon-purple"><i class="fa-regular fa-calendar"></i></span><div><span class="stat-label"><span class="lang-vi">Tổng sự kiện</span><span class="lang-en">Total events</span></span><strong>@Model.TotalEvents</strong></div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card"><span class="stat-icon icon-blue"><i class="fa-solid fa-calendar-check"></i></span><div><span class="stat-label"><span class="lang-vi">Đang mở</span><span class="lang-en">Open events</span></span><strong>@Model.ActiveEvents</strong></div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card"><span class="stat-icon icon-green"><i class="fa-solid fa-users"></i></span><div><span class="stat-label"><span class="lang-vi">Lượt đăng ký</span><span class="lang-en">Registrations</span></span><strong>@Model.Registrations</strong></div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card"><span class="stat-icon icon-orange"><i class="fa-solid fa-clipboard-check"></i></span><div><span class="stat-label"><span class="lang-vi">Đã check-in</span><span class="lang-en">Checked in</span></span><strong>@Model.CheckedIn</strong></div></div></div>
+    </div>
+
+    <form asp-action="Index" method="get" class="filter-panel mb-4">
+        <div class="row g-3 align-items-end">
+            <div class="col-lg-4"><label for="search" class="form-label"><span class="lang-vi">Tìm sự kiện</span><span class="lang-en">Search events</span></label><input id="search" name="search" value="@Model.Search" class="form-control" placeholder="Tên, mô tả hoặc địa điểm" data-placeholder-vi="Tên, mô tả hoặc địa điểm" data-placeholder-en="Title, description, or location" /></div>
+            <div class="col-sm-6 col-lg-2"><label for="from" class="form-label"><span class="lang-vi">Từ ngày</span><span class="lang-en">From</span></label><input id="from" name="from" type="date" value="@Model.From?.ToString("yyyy-MM-dd")" class="form-control" /></div>
+            <div class="col-sm-6 col-lg-2"><label for="to" class="form-label"><span class="lang-vi">Đến ngày</span><span class="lang-en">To</span></label><input id="to" name="to" type="date" value="@Model.To?.ToString("yyyy-MM-dd")" class="form-control" /></div>
+            <div class="col-sm-6 col-lg-2"><label for="status" class="form-label"><span class="lang-vi">Trạng thái</span><span class="lang-en">Status</span></label><select id="status" name="status" class="form-select"><option value="" data-vi="Tất cả" data-en="All">Tất cả</option><option value="active" data-vi="Đang mở" data-en="Open" selected="@(Model.Status == "active")">Đang mở</option><option value="closed" data-vi="Đã đóng" data-en="Closed" selected="@(Model.Status == "closed")">Đã đóng</option></select></div>
+            <div class="col-sm-6 col-lg-2 d-flex gap-2"><button class="btn btn-primary flex-grow-1" type="submit"><i class="fa-solid fa-magnifying-glass me-1"></i><span class="lang-vi">Lọc</span><span class="lang-en">Filter</span></button><a asp-action="Index" class="btn btn-outline-secondary"><span class="lang-vi">Xóa</span><span class="lang-en">Clear</span></a></div>
+        </div>
+    </form>
+
+    <div class="table-responsive events-table-wrap">
+        <table class="table table-hover align-middle bg-white shadow-sm">
+            <thead>
+                <tr>
+                    <th><span class="lang-vi">Tên Sự Kiện</span><span class="lang-en" style="display:none;">Event Title</span></th>
+                    <th><span class="lang-vi">Mô Tả</span><span class="lang-en" style="display:none;">Description</span></th>
+                    <th><span class="lang-vi">Thời Gian</span><span class="lang-en" style="display:none;">Date & Time</span></th>
+                    <th><span class="lang-vi">Địa Điểm</span><span class="lang-en" style="display:none;">Location</span></th>
+                    <th class="text-center"><span class="lang-vi">Sĩ Số Tối Đa</span><span class="lang-en" style="display:none;">Max Capacity</span></th>
+                    <th class="text-center"><span class="lang-vi">Trạng Thái</span><span class="lang-en" style="display:none;">Status</span></th>
+                    <th class="text-center" style="width: 250px;"><span class="lang-vi">Thao Tác</span><span class="lang-en" style="display:none;">Actions</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Events.Count == 0)
+                {
+                    <tr>
+                        <td colspan="7" class="empty-state">
+                            <i class="fa-regular fa-calendar-xmark"></i>
+                            <span class="lang-vi">Chưa có sự kiện nào. Hãy tạo sự kiện đầu tiên của câu lạc bộ.</span>
+                            <span class="lang-en" style="display:none;">No events yet. Create the club's first event.</span>
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model.Events)
+                    {
+                    <tr>
+                        <td class="fw-semibold text-primary">@item.Title</td>
+                        <td class="text-muted small">@item.Description</td>
+                        <td><i class="fa-regular fa-clock me-1 text-secondary"></i><span class="lang-vi">@item.EventDate.ToString("dd/MM/yyyy HH:mm")</span><span class="lang-en">@item.EventDate.ToString("MMM d, yyyy h:mm tt", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</span></td>
+                        <td><i class="fa-solid fa-location-dot me-1 text-danger"></i>@item.Location</td>
+                        <td class="text-center fw-bold">@(item.MaxCapacity == 0 ? "∞" : item.MaxCapacity.ToString())</td>
+                        <td class="text-center">
+                            @if (item.IsActive)
+                            {
+                                <span class="badge bg-success px-3 py-2 rounded-pill"><span class="lang-vi">Đang mở</span><span class="lang-en" style="display:none;">Active</span></span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary px-3 py-2 rounded-pill"><span class="lang-vi">Đã đóng</span><span class="lang-en" style="display:none;">Closed</span></span>
+                            }
+                        </td>
+                        <td class="text-center">
+                            <div class="btn-group gap-1" role="group">
+                                <a asp-action="Attendees" asp-route-id="@item.Id" class="btn btn-sm btn-success text-white" title="Check-in" aria-label="Check-in">
+                                    <i class="fa-solid fa-qrcode"></i>
+                                </a>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white" data-title-vi="Chi tiết" data-title-en="Details">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                </a>
+                                @if (User.IsInRole(AppRoles.Admin))
+                                {
+                                    <a asp-action="ExportAttendees" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white" data-title-vi="Xuất CSV" data-title-en="Export CSV">
+                                        <i class="fa-solid fa-file-csv"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning text-white" data-title-vi="Chỉnh sửa" data-title-en="Edit">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger text-white" data-title-vi="Xóa" data-title-en="Delete">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </a>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

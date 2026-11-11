@@ -1,0 +1,43 @@
+@model InitialAdminViewModel
+@{
+    ViewData["Title"] = "Thiết lập Admin đầu tiên";
+    ViewData["TitleEn"] = "Set up the first Admin";
+}
+
+<div class="auth-page">
+    <div class="card auth-card">
+        <div class="card-body p-4 p-md-5">
+            <div class="auth-icon"><i class="fa-solid fa-user-shield"></i></div>
+            <h1 class="h3 text-center fw-bold mb-2"><span class="lang-vi">Thiết lập Admin đầu tiên</span><span class="lang-en">Set up the first Admin</span></h1>
+            <p class="text-muted text-center mb-4"><span class="lang-vi">Trang này chỉ dùng một lần. Khóa thiết lập được cấu hình trong User Secrets.</span><span class="lang-en">This page is available once. Configure the setup key in User Secrets.</span></p>
+            <form asp-action="SetupAdmin" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"><span class="lang-vi">Email Admin</span><span class="lang-en">Admin email</span></label>
+                    <input asp-for="Email" class="form-control" autocomplete="username" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"><span class="lang-vi">Mật khẩu (ít nhất 12 ký tự)</span><span class="lang-en">Password (at least 12 characters)</span></label>
+                    <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="ConfirmPassword" class="form-label"><span class="lang-vi">Xác nhận mật khẩu</span><span class="lang-en">Confirm password</span></label>
+                    <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+                <div class="mb-4">
+                    <label asp-for="SetupKey" class="form-label"><span class="lang-vi">Khóa thiết lập</span><span class="lang-en">Setup key</span></label>
+                    <input asp-for="SetupKey" class="form-control" autocomplete="off" />
+                    <span asp-validation-for="SetupKey" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-primary w-100"><span class="lang-vi">Tạo Admin</span><span class="lang-en">Create Admin</span></button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

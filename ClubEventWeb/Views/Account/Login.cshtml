@@ -1,0 +1,58 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+    ViewData["TitleEn"] = "Sign in";
+}
+
+<div class="auth-page">
+    <div class="card auth-card">
+        <div class="card-body p-4 p-md-5">
+            <div class="auth-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h1 class="h3 text-center fw-bold mb-2"><span class="lang-vi">Đăng nhập tài khoản</span><span class="lang-en">Sign in to your account</span></h1>
+            <p class="text-muted text-center mb-4"><span class="lang-vi">Dành cho Admin, nhân viên Check-in và sinh viên</span><span class="lang-en">For Admins, Check-in staff, and students</span></p>
+            <form asp-action="Login" method="post">
+                <input asp-for="ReturnUrl" type="hidden" />
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Email</label>
+                    <input asp-for="Email" class="form-control" autocomplete="username" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"><span class="lang-vi">Mật khẩu</span><span class="lang-en">Password</span></label>
+                    <div class="password-input-group">
+                        <input asp-for="Password" class="form-control" autocomplete="current-password" />
+                        <button type="button" class="password-visibility-toggle" id="loginPasswordToggle" aria-label="Hiện mật khẩu" title="Hiện mật khẩu" data-title-vi="Hiện mật khẩu" data-title-en="Show password" aria-pressed="false">
+                            <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <div class="form-check mb-4">
+                    <input asp-for="RememberMe" class="form-check-input" />
+                    <label asp-for="RememberMe" class="form-check-label"><span class="lang-vi">Ghi nhớ đăng nhập</span><span class="lang-en">Remember me</span></label>
+                </div>
+                <button type="submit" class="btn btn-primary w-100"><span class="lang-vi">Đăng nhập</span><span class="lang-en">Sign in</span></button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script>
+        const loginPasswordToggle = document.getElementById('loginPasswordToggle');
+        loginPasswordToggle.addEventListener('click', () => {
+            const passwordInput = document.getElementById('Password');
+            const isVisible = passwordInput.type === 'password';
+            passwordInput.type = isVisible ? 'text' : 'password';
+            loginPasswordToggle.setAttribute('aria-pressed', isVisible);
+            loginPasswordToggle.querySelector('i').className = isVisible ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+            loginPasswordToggle.dataset.titleVi = isVisible ? 'Ẩn mật khẩu' : 'Hiện mật khẩu';
+            loginPasswordToggle.dataset.titleEn = isVisible ? 'Hide password' : 'Show password';
+            const label = loginPasswordToggle.dataset[currentLanguage === 'en' ? 'titleEn' : 'titleVi'];
+            loginPasswordToggle.setAttribute('aria-label', label);
+            loginPasswordToggle.title = label;
+        });
+    </script>
+}

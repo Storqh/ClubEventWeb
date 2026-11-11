@@ -1,0 +1,65 @@
+﻿@model ClubEventWeb.Models.Attendee
+
+@{
+    ViewData["Title"] = "Đăng ký sự kiện";
+    ViewData["TitleEn"] = "Event registration";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h3 class="card-title text-center mb-3"><span class="lang-vi">Đăng ký tham gia</span><span class="lang-en">Register to attend</span></h3>
+                    <h5 class="text-center text-primary mb-4">@ViewBag.EventTitle</h5>
+                    @if (ViewBag.IsFull == true)
+                    {
+                        <div class="alert alert-warning"><i class="fa-solid fa-clock me-2"></i><span class="lang-vi">Sự kiện đã đủ chỗ. Đăng ký của bạn sẽ được đưa vào danh sách chờ.</span><span class="lang-en">This event is full. Your registration will be added to the waitlist.</span></div>
+                    }
+
+                    <form asp-action="Register" asp-route-eventId="@Model.EventId" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" asp-for="EventId" />
+
+                        <div class="mb-3">
+                            <label class="form-label"><span class="lang-vi">Họ và tên</span><span class="lang-en">Full name</span></label>
+                            <input asp-for="FullName" class="form-control" placeholder="Nhập họ và tên đầy đủ của bạn" data-placeholder-vi="Nhập họ và tên đầy đủ của bạn" data-placeholder-en="Enter your full name" required />
+                            <span asp-validation-for="FullName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label"><span class="lang-vi">Mã sinh viên</span><span class="lang-en">Student ID</span></label>
+                            <input asp-for="StudentId" class="form-control" placeholder="Ví dụ: 22DH123456" data-placeholder-vi="Ví dụ: 22DH123456" data-placeholder-en="e.g. 22DH123456" required />
+                            <span asp-validation-for="StudentId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            @if (User.IsInRole(AppRoles.Student))
+                            {
+                                <input asp-for="Email" type="email" class="form-control" readonly />
+                                <small class="form-text text-muted"><span class="lang-vi">Email được liên kết với tài khoản sinh viên của bạn.</span><span class="lang-en">This email is linked to your student account.</span></small>
+                            }
+                            else
+                            {
+                                <input asp-for="Email" type="email" class="form-control" placeholder="name@example.com" required />
+                            }
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary"><span class="lang-vi">Xác nhận đăng ký</span><span class="lang-en">Confirm registration</span></button>
+                            <a asp-action="Index" class="btn btn-secondary"><span class="lang-vi">Quay lại danh sách</span><span class="lang-en">Back to events</span></a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,79 @@
+@model EditProfileViewModel
+@{
+    ViewData["Title"] = "Chỉnh sửa hồ sơ";
+    ViewData["TitleEn"] = "Edit profile";
+    var roleClass = Model.Role == AppRoles.Admin ? "profile-role-admin" : Model.Role == AppRoles.CheckIn ? "profile-role-checkin" : "profile-role-student";
+}
+
+<section class="profile-page profile-edit-page">
+    <a asp-action="Details" asp-route-id="@Model.UserId" class="profile-back-link"><i class="fa-solid fa-arrow-left me-2"></i><span class="lang-vi">Quay lại hồ sơ</span><span class="lang-en">Back to profile</span></a>
+    <div class="card profile-edit-card">
+        <div class="card-body p-4 p-md-5">
+            <div class="profile-edit-heading">
+                <span class="profile-edit-icon"><i class="fa-solid fa-user-pen"></i></span>
+                <div>
+                    <h1 class="h3 fw-bold mb-1"><span class="lang-vi">Chỉnh sửa hồ sơ</span><span class="lang-en">Edit profile</span></h1>
+                    <p class="text-muted mb-0">
+                        <span class="lang-vi">Hồ sơ công khai với vai trò</span><span class="lang-en">Public profile for role</span>
+                        <span class="profile-role-badge @roleClass">
+                            @if (Model.Role == AppRoles.Admin) { <span class="lang-vi">Quản trị viên</span><span class="lang-en">Administrator</span> }
+                            else if (Model.Role == AppRoles.CheckIn) { <span class="lang-vi">Nhân viên Check-in</span><span class="lang-en">Check-in staff</span> }
+                            else { <span class="lang-vi">Sinh viên</span><span class="lang-en">Student</span> }
+                        </span>
+                    </p>
+                </div>
+            </div>
+
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <form asp-action="Edit" method="post" enctype="multipart/form-data" class="profile-edit-form">
+                <input asp-for="UserId" type="hidden" />
+                <input asp-for="Role" type="hidden" />
+                <input asp-for="ExistingAvatarUrl" type="hidden" />
+                <div class="mb-4">
+                    <label asp-for="Avatar" class="form-label"><span class="lang-vi">Ảnh đại diện</span><span class="lang-en">Profile photo</span></label>
+                    <div class="profile-avatar-editor">
+                        @if (!string.IsNullOrWhiteSpace(Model.ExistingAvatarUrl))
+                        {
+                            <img class="profile-avatar profile-avatar-preview" src="@Model.ExistingAvatarUrl" alt="Ảnh đại diện hiện tại" />
+                        }
+                        else
+                        {
+                            <span class="profile-avatar profile-avatar-preview profile-avatar-placeholder"><i class="fa-solid fa-user"></i></span>
+                        }
+                        <div class="flex-grow-1">
+                            <input asp-for="Avatar" type="file" class="form-control" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" />
+                            <span asp-validation-for="Avatar" class="text-danger"></span>
+                            <small class="form-text text-muted"><span class="lang-vi">JPG, PNG hoặc WebP; tối đa 2 MB. Không tải ảnh SVG lên.</span><span class="lang-en">JPG, PNG, or WebP; up to 2 MB. SVG files are not allowed.</span></small>
+                        </div>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(Model.ExistingAvatarUrl))
+                    {
+                        <div class="form-check mt-3">
+                            <input asp-for="RemoveAvatar" class="form-check-input" />
+                            <label asp-for="RemoveAvatar" class="form-check-label"><span class="lang-vi">Xóa ảnh đại diện hiện tại</span><span class="lang-en">Remove current profile photo</span></label>
+                        </div>
+                    }
+                </div>
+                <div class="mb-3">
+                    <label asp-for="DisplayName" class="form-label"><span class="lang-vi">Tên hiển thị</span><span class="lang-en">Display name</span></label>
+                    <input asp-for="DisplayName" class="form-control" maxlength="80" autocomplete="name" />
+                    <span asp-validation-for="DisplayName" class="text-danger"></span>
+                </div>
+                <div class="mb-4">
+                    <label asp-for="Bio" class="form-label"><span class="lang-vi">Giới thiệu ngắn</span><span class="lang-en">Short introduction</span></label>
+                    <textarea asp-for="Bio" class="form-control" rows="4" maxlength="500" placeholder="Giới thiệu đôi nét về bạn..." data-placeholder-vi="Giới thiệu đôi nét về bạn..." data-placeholder-en="Tell the community a little about yourself..."></textarea>
+                    <span asp-validation-for="Bio" class="text-danger"></span>
+                    <small class="form-text text-muted"><span class="lang-vi">Tối đa 500 ký tự. Không nhập email, số điện thoại hoặc mã sinh viên nếu bạn không muốn chia sẻ công khai.</span><span class="lang-en">Up to 500 characters. Do not include an email, phone number, or student ID unless you intend to share it publicly.</span></small>
+                </div>
+                <div class="d-flex justify-content-end gap-2">
+                    <a asp-action="Details" asp-route-id="@Model.UserId" class="btn btn-outline-secondary"><span class="lang-vi">Hủy</span><span class="lang-en">Cancel</span></a>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk me-2"></i><span class="lang-vi">Lưu hồ sơ</span><span class="lang-en">Save profile</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

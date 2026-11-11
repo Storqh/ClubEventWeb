@@ -1,0 +1,58 @@
+﻿@model ClubEventWeb.Models.Attendee
+
+@{
+    ViewData["Title"] = "Đăng ký thành công";
+    ViewData["TitleEn"] = "Registration complete";
+}
+
+<div class="container mt-5 text-center">
+    <div class="card shadow p-4 mx-auto registration-result-card">
+        <div class="card-body">
+            @if (Model.IsWaitlisted)
+            {
+                <h2 class="text-warning mb-3"><i class="fa-solid fa-clock me-2"></i><span class="lang-vi">Đã vào danh sách chờ</span><span class="lang-en">Added to the waitlist</span></h2>
+                <p class="lead"><span class="lang-vi">Thông tin đăng ký đã được ghi nhận. Chúng tôi sẽ thông báo nếu có chỗ trống.</span><span class="lang-en">Your registration has been recorded. We'll notify you if a place becomes available.</span></p>
+            }
+            else
+            {
+                <h2 class="text-success mb-3"><i class="fa-solid fa-circle-check me-2"></i><span class="lang-vi">Đăng ký thành công!</span><span class="lang-en">Registration successful!</span></h2>
+                <p class="lead"><span class="lang-vi">Cảm ơn bạn đã đăng ký tham gia sự kiện của câu lạc bộ.</span><span class="lang-en">Thank you for registering for this club event.</span></p>
+            }
+            @if (TempData["EmailSent"] is bool emailSent && !emailSent)
+            {
+                <div class="alert alert-warning"><span class="lang-vi">Đăng ký đã được lưu nhưng email xác nhận chưa gửi được. Vui lòng liên hệ ban tổ chức.</span><span class="lang-en">Your registration was saved, but the confirmation email could not be sent. Please contact the organizers.</span></div>
+            }
+            else if (TempData["EmailSent"] is bool sent && sent)
+            {
+                <div class="alert alert-success"><span class="lang-vi">Email xác nhận đã được gửi đến @Model.Email.</span><span class="lang-en">A confirmation email was sent to @Model.Email.</span></div>
+            }
+            
+            <hr />
+            <div class="text-start">
+                <p><strong><span class="lang-vi">Sự kiện:</span><span class="lang-en">Event:</span></strong> @Model.Event?.Title</p>
+                <p><strong><span class="lang-vi">Họ và tên:</span><span class="lang-en">Full name:</span></strong> @Model.FullName</p>
+                <p><strong><span class="lang-vi">Mã sinh viên:</span><span class="lang-en">Student ID:</span></strong> @Model.StudentId</p>
+                <p><strong>Email:</strong> @Model.Email</p>
+                <p><strong><span class="lang-vi">Thời gian đăng ký:</span><span class="lang-en">Registration time:</span></strong> <span class="lang-vi">@Model.RegistrationDate.ToString("dd/MM/yyyy HH:mm:ss")</span><span class="lang-en">@Model.RegistrationDate.ToString("MMM d, yyyy h:mm:ss tt", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</span></p>
+            </div>
+
+            @if (!Model.IsWaitlisted && !Model.IsCancelled && !string.IsNullOrWhiteSpace(Model.CheckInToken))
+            {
+                <div class="attendee-qr mt-4">
+                    <h3 class="h5"><span class="lang-vi">Mã QR check-in</span><span class="lang-en">Check-in QR code</span></h3>
+                    <p class="text-muted"><span class="lang-vi">Xuất trình mã này tại quầy check-in.</span><span class="lang-en">Show this code at the check-in desk.</span></p>
+                    <img src="@Url.Action("QrCode", "Events", new { token = Model.CheckInToken })" alt="Mã QR check-in" data-alt-vi="Mã QR check-in" data-alt-en="Check-in QR code" width="180" height="180" />
+                    <code class="d-block mt-2 qr-token">@Model.CheckInToken</code>
+                </div>
+            }
+
+            <div class="mt-4 d-flex flex-wrap justify-content-center gap-2">
+                <a asp-action="Index" class="btn btn-primary"><span class="lang-vi">Xem các sự kiện khác</span><span class="lang-en">Browse more events</span></a>
+                @if (User.IsInRole(AppRoles.Student))
+                {
+                    <a asp-action="MyEvents" class="btn btn-outline-primary"><span class="lang-vi">Sự kiện của tôi</span><span class="lang-en">My events</span></a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

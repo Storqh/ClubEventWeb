@@ -1,0 +1,121 @@
+@model StaffListViewModel
+@{
+    ViewData["Title"] = "Quản lý nhân viên Check-in";
+    ViewData["TitleEn"] = "Check-in staff management";
+}
+
+<div class="container mt-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h1 class="h2 fw-bold"><i class="fa-solid fa-user-shield text-primary me-2"></i><span class="lang-vi">Nhân viên Check-in</span><span class="lang-en">Check-in staff</span></h1>
+            <p class="text-muted mb-0"><span class="lang-vi">Tạo tài khoản chỉ có quyền xem danh sách và xác nhận check-in.</span><span class="lang-en">Create accounts that can view attendee lists and confirm check-ins only.</span></p>
+        </div>
+        <a asp-controller="Events" asp-action="Index" class="btn btn-outline-primary"><i class="fa-solid fa-arrow-left me-2"></i><span class="lang-vi">Quản lý sự kiện</span><span class="lang-en">Event management</span></a>
+    </div>
+
+    @if (TempData["Success"] is string success)
+    {
+        <div class="alert alert-success"><span class="lang-vi">@success</span><span class="lang-en">@TempData["SuccessEn"]</span></div>
+    }
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card h-100">
+                <div class="card-body p-4">
+                    <h2 class="h5 fw-bold mb-3"><span class="lang-vi">Tạo nhân viên</span><span class="lang-en">Create staff account</span></h2>
+                    <form asp-action="CreateStaff" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                        <div class="mb-3">
+                            <label asp-for="NewStaff.Email" class="form-label">Email</label>
+                            <input asp-for="NewStaff.Email" class="form-control" autocomplete="off" />
+                            <span asp-validation-for="NewStaff.Email" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="NewStaff.Password" class="form-label"><span class="lang-vi">Mật khẩu</span><span class="lang-en">Password</span></label>
+                            <div class="password-input-group">
+                                <input asp-for="NewStaff.Password" class="form-control" autocomplete="new-password" />
+                                <button type="button" class="password-visibility-toggle" data-password-toggle="NewStaff_Password" aria-pressed="false" data-title-vi="Hiện mật khẩu" data-title-en="Show password" aria-label="Hiện mật khẩu" title="Hiện mật khẩu">
+                                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <span asp-validation-for="NewStaff.Password" class="text-danger"></span>
+                            <small class="form-text text-muted d-block mt-1"><span class="lang-vi">Ít nhất 12 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt.</span><span class="lang-en">At least 12 characters, including uppercase, lowercase, a number, and a special character.</span></small>
+                        </div>
+                        <div class="mb-4">
+                            <label asp-for="NewStaff.ConfirmPassword" class="form-label"><span class="lang-vi">Xác nhận mật khẩu</span><span class="lang-en">Confirm password</span></label>
+                            <div class="password-input-group">
+                                <input asp-for="NewStaff.ConfirmPassword" class="form-control" autocomplete="new-password" />
+                                <button type="button" class="password-visibility-toggle" data-password-toggle="NewStaff_ConfirmPassword" aria-pressed="false" data-title-vi="Hiện mật khẩu xác nhận" data-title-en="Show confirmation password" aria-label="Hiện mật khẩu xác nhận" title="Hiện mật khẩu xác nhận">
+                                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <span asp-validation-for="NewStaff.ConfirmPassword" class="text-danger"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100"><span class="lang-vi">Tạo tài khoản Check-in</span><span class="lang-en">Create Check-in account</span></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="card">
+                <div class="card-body p-4">
+                    <h2 class="h5 fw-bold mb-3"><span class="lang-vi">Tài khoản hiện có (@Model.Users.Count)</span><span class="lang-en">Existing accounts (@Model.Users.Count)</span></h2>
+                    @if (Model.Users.Count == 0)
+                    {
+                        <div class="empty-state py-4"><i class="fa-solid fa-users"></i><span class="lang-vi">Chưa có nhân viên Check-in.</span><span class="lang-en">No Check-in staff yet.</span></div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <thead><tr><th>Email <span class="lang-vi">nhân viên</span><span class="lang-en">address</span></th><th class="text-end"><span class="lang-vi">Vai trò / thao tác</span><span class="lang-en">Role / actions</span></th></tr></thead>
+                                <tbody>
+                                    @foreach (var user in Model.Users)
+                                    {
+                                        <tr>
+                                            <td>@user.Email</td>
+                                            <td class="text-end">
+                                                <span class="badge text-bg-info me-2">Check-in</span>
+                                                <form asp-action="RemoveStaff" method="post" class="d-inline" data-confirm-vi="Thu hồi quyền Check-in của tài khoản này?" data-confirm-en="Revoke Check-in access for this account?" onsubmit="return confirm(currentLanguage === 'en' ? this.dataset.confirmEn : this.dataset.confirmVi);">
+                                                    <input type="hidden" name="userId" value="@user.Id" />
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger" data-title-vi="Thu hồi quyền Check-in" data-title-en="Revoke Check-in access"><i class="fa-solid fa-user-minus"></i></button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script>
+        document.querySelectorAll('[data-password-toggle]').forEach(button => {
+            button.addEventListener('click', () => {
+                const input = document.getElementById(button.dataset.passwordToggle);
+                if (!input) return;
+
+                const showPassword = input.type === 'password';
+                input.type = showPassword ? 'text' : 'password';
+                button.setAttribute('aria-pressed', showPassword);
+                button.querySelector('i').className = showPassword ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+                const isConfirmation = input.id === 'NewStaff_ConfirmPassword';
+                button.dataset.titleVi = showPassword
+                    ? (isConfirmation ? 'Ẩn mật khẩu xác nhận' : 'Ẩn mật khẩu')
+                    : (isConfirmation ? 'Hiện mật khẩu xác nhận' : 'Hiện mật khẩu');
+                button.dataset.titleEn = showPassword
+                    ? (isConfirmation ? 'Hide confirmation password' : 'Hide password')
+                    : (isConfirmation ? 'Show confirmation password' : 'Show password');
+                const label = button.dataset[currentLanguage === 'en' ? 'titleEn' : 'titleVi'];
+                button.setAttribute('aria-label', label);
+                button.title = label;
+            });
+        });
+    </script>
+}

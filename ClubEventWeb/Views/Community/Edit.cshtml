@@ -1,0 +1,43 @@
+@model EditClubPostViewModel
+@{
+    ViewData["Title"] = "Chỉnh sửa bài viết";
+    ViewData["TitleEn"] = "Edit post";
+}
+
+<div class="community-page community-edit-page">
+    <div class="community-edit-card card">
+        <div class="card-body p-4 p-md-5">
+            <a asp-action="Index" asp-route-page="@Model.ReturnPage" class="community-back-link"><i class="fa-solid fa-arrow-left me-2"></i><span class="lang-vi">Quay lại bảng tin</span><span class="lang-en">Back to community</span></a>
+            <div class="community-edit-heading">
+                <span class="community-hero-icon"><i class="fa-solid fa-pen-to-square"></i></span>
+                <div>
+                    <h1 class="h3 fw-bold mb-1"><span class="lang-vi">Chỉnh sửa bài viết</span><span class="lang-en">Edit post</span></h1>
+                    <p class="text-muted mb-0"><span class="lang-vi">Cập nhật nội dung bài viết của bạn.</span><span class="lang-en">Update your post content.</span></p>
+                </div>
+            </div>
+            <form asp-action="Edit" method="post">
+                <input asp-for="Id" type="hidden" />
+                <input asp-for="ReturnPage" type="hidden" />
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label"><span class="lang-vi">Tiêu đề</span><span class="lang-en">Title</span></label>
+                    <input asp-for="Title" class="form-control" maxlength="160" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+                <div class="mb-4">
+                    <label asp-for="Content" class="form-label"><span class="lang-vi">Nội dung</span><span class="lang-en">Message</span></label>
+                    <textarea asp-for="Content" class="form-control" rows="8" maxlength="10000"></textarea>
+                    <span asp-validation-for="Content" class="text-danger"></span>
+                </div>
+                <div class="d-flex justify-content-end gap-2">
+                    <a asp-action="Index" asp-route-page="@Model.ReturnPage" class="btn btn-outline-secondary"><span class="lang-vi">Hủy</span><span class="lang-en">Cancel</span></a>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk me-2"></i><span class="lang-vi">Lưu thay đổi</span><span class="lang-en">Save changes</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

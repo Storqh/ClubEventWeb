@@ -1,0 +1,74 @@
+@model IReadOnlyList<ClubEventWeb.Models.Attendee>
+@{
+    ViewData["Title"] = "Sự kiện của tôi";
+    ViewData["TitleEn"] = "My events";
+}
+
+<div class="container mt-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h1 class="h2 fw-bold"><i class="fa-solid fa-ticket-simple text-primary me-2"></i><span class="lang-vi">Sự kiện của tôi</span><span class="lang-en">My events</span></h1>
+            <p class="text-muted mb-0"><span class="lang-vi">Các đăng ký gắn với tài khoản @User.Identity?.Name.</span><span class="lang-en">Registrations linked to your account: @User.Identity?.Name.</span></p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-primary"><i class="fa-solid fa-calendar-days me-2"></i><span class="lang-vi">Khám phá sự kiện</span><span class="lang-en">Browse events</span></a>
+    </div>
+
+    @if (TempData["PasswordChanged"] is bool passwordChanged && passwordChanged)
+    {
+        <div class="alert alert-success"><span class="lang-vi">Đã đổi mật khẩu thành công.</span><span class="lang-en">Your password has been changed.</span></div>
+    }
+
+    @if (Model.Count == 0)
+    {
+        <div class="card"><div class="card-body empty-state py-5"><i class="fa-solid fa-calendar-xmark"></i><span class="lang-vi">Bạn chưa đăng ký sự kiện nào bằng tài khoản này.</span><span class="lang-en">You have no event registrations linked to this account yet.</span></div></div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var attendee in Model)
+            {
+                <div class="col-12">
+                    <article class="card">
+                        <div class="card-body p-4">
+                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                                <div>
+                                    <h2 class="h5 fw-bold mb-2">@(attendee.Event?.Title ?? "Sự kiện")</h2>
+                                    <p class="text-muted mb-1"><i class="fa-regular fa-calendar me-2"></i><span class="lang-vi">@attendee.Event?.EventDate.ToString("dd/MM/yyyy HH:mm")</span><span class="lang-en">@attendee.Event?.EventDate.ToString("MMM d, yyyy h:mm tt", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</span></p>
+                                    <p class="text-muted mb-1"><i class="fa-solid fa-location-dot me-2"></i>@attendee.Event?.Location</p>
+                                    <p class="mb-0"><span class="lang-vi">Mã sinh viên:</span><span class="lang-en">Student ID:</span> @attendee.StudentId</p>
+                                </div>
+                                <div>
+                                    @if (attendee.IsCancelled)
+                                    {
+                                        <span class="badge text-bg-secondary"><span class="lang-vi">Đã hủy</span><span class="lang-en">Cancelled</span></span>
+                                    }
+                                    else if (attendee.IsWaitlisted)
+                                    {
+                                        <span class="badge text-bg-warning"><span class="lang-vi">Danh sách chờ</span><span class="lang-en">Waitlisted</span></span>
+                                    }
+                                    else if (attendee.IsCheckedIn)
+                                    {
+                                        <span class="badge text-bg-success"><span class="lang-vi">Đã check-in</span><span class="lang-en">Checked in</span></span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge text-bg-primary"><span class="lang-vi">Đã đăng ký</span><span class="lang-en">Registered</span></span>
+                                    }
+                                </div>
+                            </div>
+                            @if (!attendee.IsCancelled && !attendee.IsWaitlisted && !string.IsNullOrWhiteSpace(attendee.CheckInToken))
+                            {
+                                <div class="attendee-qr mt-4 text-center">
+                                    <h3 class="h6"><span class="lang-vi">Mã QR check-in</span><span class="lang-en">Check-in QR code</span></h3>
+                                    <img src="@Url.Action("QrCode", "Events", new { token = attendee.CheckInToken })" alt="Mã QR check-in" data-alt-vi="Mã QR check-in" data-alt-en="Check-in QR code" width="160" height="160" />
+                                    <p class="text-muted small mt-2 mb-1"><span class="lang-vi">Mã nhập tay nếu không quét được QR:</span><span class="lang-en">Manual check-in code if QR scanning is unavailable:</span></p>
+                                    <code class="d-inline-block user-select-all qr-token">@attendee.CheckInToken</code>
+                                </div>
+                            }
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    }
+</div>

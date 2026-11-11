@@ -1,0 +1,222 @@
+﻿@model ClubEventWeb.Models.Event
+
+@{
+    ViewData["Title"] = "Quản lý check-in";
+    ViewData["TitleEn"] = "Check-in management";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark">
+                <i class="fa-solid fa-clipboard-user text-success me-2"></i>
+                <span class="lang-vi">Hệ Thống Check-in Tại Quầy</span>
+                <span class="lang-en" style="display:none;">On-site Check-in Counter</span>
+            </h2>
+            <h5 class="text-primary mt-1">@Model.Title</h5>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            @if (User.IsInRole(AppRoles.Admin))
+            {
+                <a asp-action="ExportAttendees" asp-route-id="@Model.Id" class="btn btn-outline-success"><i class="fa-solid fa-file-csv me-2"></i><span class="lang-vi">Xuất CSV</span><span class="lang-en">Export CSV</span></a>
+            }
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="fa-solid fa-arrow-left me-1"></i>
+                <span class="lang-vi">Quay lại danh sách</span><span class="lang-en" style="display:none;">Back to List</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3"><div class="stat-card"><span class="stat-label"><span class="lang-vi">Đã xác nhận</span><span class="lang-en">Registered</span></span><strong>@Model.Attendees.Count(a => !a.IsCancelled && !a.IsWaitlisted)</strong></div></div>
+        <div class="col-6 col-lg-3"><div class="stat-card"><span class="stat-label"><span class="lang-vi">Đã check-in</span><span class="lang-en">Checked in</span></span><strong>@Model.Attendees.Count(a => !a.IsCancelled && !a.IsWaitlisted && a.IsCheckedIn)</strong></div></div>
+        <div class="col-6 col-lg-3"><div class="stat-card"><span class="stat-label"><span class="lang-vi">Danh sách chờ</span><span class="lang-en">Waitlist</span></span><strong>@Model.Attendees.Count(a => a.IsWaitlisted && !a.IsCancelled)</strong></div></div>
+        <strong>@if (Model.MaxCapacity == 0) { <span class="lang-vi">Không giới hạn</span><span class="lang-en">Unlimited</span> } else { @Model.MaxCapacity }</strong>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success shadow-sm border-0 rounded-4">
+            <i class="fa-solid fa-circle-check me-2"></i><span class="lang-vi">@TempData["Success"]</span><span class="lang-en">@TempData["SuccessEn"]</span>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger"><span class="lang-vi">@TempData["Error"]</span><span class="lang-en">@TempData["ErrorEn"]</span></div>
+    }
+    @if (TempData["EmailWarning"] != null)
+    {
+        <div class="alert alert-warning"><span class="lang-vi">@TempData["EmailWarning"]</span><span class="lang-en">@TempData["EmailWarningEn"]</span></div>
+    }
+
+    <section class="card scanner-card mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                <div><h3 class="h5 fw-bold"><i class="fa-solid fa-qrcode text-primary me-2"></i><span class="lang-vi">Check-in bằng QR</span><span class="lang-en">QR check-in</span></h3><p class="text-muted mb-0"><span class="lang-vi">Mở camera để quét mã cá nhân hoặc nhập mã thủ công.</span><span class="lang-en">Use the camera to scan a QR code or enter the token manually.</span></p></div>
+                <button type="button" class="btn btn-primary" id="startQrScanner"><i class="fa-solid fa-camera me-2"></i><span class="lang-vi">Mở camera</span><span class="lang-en">Open camera</span></button>
+            </div>
+            <video id="qrVideo" class="qr-video mt-3" playsinline muted aria-label="Camera quét mã QR" data-label-vi="Camera quét mã QR" data-label-en="QR scanning camera"></video>
+            <p id="scannerMessage" class="small text-muted mt-2 mb-0" role="status" data-message-vi="Camera chỉ bật sau khi bạn nhấn nút và cấp quyền." data-message-en="The camera starts only after you press the button and grant permission.">Camera chỉ bật sau khi bạn nhấn nút và cấp quyền.</p>
+            <form asp-action="CheckInQr" method="post" id="qrCheckInForm" class="row g-2 mt-2">
+                <input type="hidden" name="eventId" value="@Model.Id" />
+                <div class="col-sm"><label for="qrToken" class="visually-hidden"><span class="lang-vi">Mã check-in</span><span class="lang-en">Check-in token</span></label><input id="qrToken" name="token" class="form-control" maxlength="32" minlength="32" placeholder="Mã QR 32 ký tự" data-placeholder-vi="Mã QR 32 ký tự" data-placeholder-en="32-character QR token" required /></div>
+                <div class="col-sm-auto"><button type="submit" class="btn btn-success w-100"><span class="lang-vi">Xác nhận mã</span><span class="lang-en">Verify token</span></button></div>
+            </form>
+        </div>
+    </section>
+
+    <div class="table-responsive checkin-table-wrap">
+        <table class="table table-hover align-middle bg-white shadow-sm">
+            <thead>
+                <tr>
+                    <th><span class="lang-vi">Họ và Tên</span><span class="lang-en" style="display:none;">Full Name</span></th>
+                    <th><span class="lang-vi">Mã Sinh Viên</span><span class="lang-en" style="display:none;">Student ID</span></th>
+                    <th>Email</th>
+                    <th><span class="lang-vi">Thời Gian Đăng Ký</span><span class="lang-en" style="display:none;">Registration Time</span></th>
+                    <th class="text-center"><span class="lang-vi">Trạng Thái Check-in</span><span class="lang-en" style="display:none;">Check-in Status</span></th>
+                    <th class="text-center"><span class="lang-vi">Hành Động</span><span class="lang-en" style="display:none;">Action</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Attendees != null && Model.Attendees.Any())
+                {
+                    foreach (var attendee in Model.Attendees)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@attendee.FullName</td>
+                            <td><code>@attendee.StudentId</code></td>
+                            <td class="text-muted">@attendee.Email</td>
+                            <td><span class="lang-vi">@attendee.RegistrationDate.ToString("dd/MM/yyyy HH:mm")</span><span class="lang-en">@attendee.RegistrationDate.ToString("MMM d, yyyy h:mm tt", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</span></td>
+                            <td class="text-center">
+                                @if (attendee.IsCancelled)
+                                {
+                                    <span class="badge text-bg-secondary"><span class="lang-vi">Đã hủy</span><span class="lang-en">Cancelled</span></span>
+                                }
+                                else if (attendee.IsWaitlisted)
+                                {
+                                    <span class="badge text-bg-warning"><span class="lang-vi">Danh sách chờ</span><span class="lang-en">Waitlisted</span></span>
+                                }
+                                else if (attendee.IsCheckedIn)
+                                {
+                                    <span class="badge bg-success px-3 py-2 rounded-pill"><i class="fa-solid fa-check me-1"></i><span class="lang-vi">Đã đến</span><span class="lang-en">Arrived</span> (@attendee.CheckInTime?.ToString("HH:mm"))</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary px-3 py-2 rounded-pill"><i class="fa-solid fa-clock me-1"></i><span class="lang-vi">Chưa đến</span><span class="lang-en">Not checked in</span></span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                @if (!attendee.IsCancelled && !attendee.IsWaitlisted && !attendee.IsCheckedIn)
+                                {
+                                    <form asp-action="CheckIn" method="post" class="d-inline">
+                                        <input type="hidden" name="attendeeId" value="@attendee.Id" />
+                                        <input type="hidden" name="eventId" value="@Model.Id" />
+                                        <button type="submit" class="btn btn-sm btn-success table-action-checkin" style="width: max-content; min-width: 104px; height: 36px; padding: 0 12px !important; white-space: nowrap;"><i class="fa-solid fa-check-to-slot me-1" aria-hidden="true"></i><span class="lang-vi">Check-in</span><span class="lang-en">Check in</span></button>
+                                    </form>
+                                }
+                                else if (attendee.IsCheckedIn)
+                                {
+                                    <span class="text-success fw-bold small"><i class="fa-solid fa-circle-check"></i> <span class="lang-vi">Hoàn tất</span><span class="lang-en">Complete</span></span>
+                                }
+                                @if (User.IsInRole(AppRoles.Admin) && !attendee.IsCancelled)
+                                {
+                                    <form asp-action="CancelRegistration" method="post" class="d-inline" data-confirm-vi="Hủy đăng ký này? Nếu còn người chờ, người tiếp theo sẽ được chuyển vào danh sách tham dự." data-confirm-en="Cancel this registration? The next person on the waitlist will be promoted if a place is available." onsubmit="return confirm(currentLanguage === 'en' ? this.dataset.confirmEn : this.dataset.confirmVi);">
+                                        <input type="hidden" name="attendeeId" value="@attendee.Id" />
+                                        <input type="hidden" name="eventId" value="@Model.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Hủy đăng ký" aria-label="Hủy đăng ký" data-title-vi="Hủy đăng ký" data-title-en="Cancel registration"><i class="fa-solid fa-user-xmark"></i></button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">
+                            <i class="fa-solid fa-folder-open fa-2x mb-2 d-block"></i>
+                            <span class="lang-vi">Chưa có sinh viên nào đăng ký sự kiện này.</span>
+                            <span class="lang-en" style="display:none;">No attendees registered for this event yet.</span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (() => {
+            const startButton = document.getElementById('startQrScanner');
+            const video = document.getElementById('qrVideo');
+            const tokenInput = document.getElementById('qrToken');
+            const form = document.getElementById('qrCheckInForm');
+            const message = document.getElementById('scannerMessage');
+            let stream;
+            let scanning = false;
+
+            const stopCamera = () => {
+                scanning = false;
+                if (stream) {
+                    stream.getTracks().forEach(track => track.stop());
+                    stream = undefined;
+                }
+                video.srcObject = null;
+            };
+
+            startButton.addEventListener('click', async () => {
+                const messages = {
+                    unsupported: ['Trình duyệt chưa hỗ trợ quét QR trực tiếp. Hãy dùng trình duyệt Chromium mới hoặc nhập mã in dưới QR.', 'This browser does not support QR scanning. Use a recent Chromium browser or enter the printed QR token.'],
+                    scanning: ['Đang quét. Đưa mã QR vào khung hình.', 'Scanning. Hold the QR code in view.'],
+                    found: ['Đã đọc mã. Đang xác nhận check-in...', 'Code detected. Confirming check-in...'],
+                    readError: ['Không đọc được hình ảnh từ camera. Vui lòng thử lại hoặc nhập mã thủ công.', 'Could not read the camera image. Try again or enter the token manually.'],
+                    cameraError: ['Không thể mở camera. Hãy cấp quyền camera hoặc nhập mã check-in thủ công.', 'Could not access the camera. Grant camera permission or enter the token manually.']
+                };
+                const localizedMessage = pair => message.textContent = messages[pair][currentLanguage === 'en' ? 1 : 0];
+
+                if (!('BarcodeDetector' in window)) {
+                    localizedMessage('unsupported');
+                    return;
+                }
+
+                try {
+                    const detector = new BarcodeDetector({ formats: ['qr_code'] });
+                    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+                    video.srcObject = stream;
+                    video.classList.add('is-active');
+                    await video.play();
+                    scanning = true;
+                    localizedMessage('scanning');
+
+                    const scanFrame = async () => {
+                        if (!scanning) return;
+                        try {
+                            const codes = await detector.detect(video);
+                            const code = codes.find(item => /^[A-Fa-f0-9]{32}$/.test(item.rawValue));
+                            if (code) {
+                                tokenInput.value = code.rawValue;
+                                localizedMessage('found');
+                                stopCamera();
+                                form.requestSubmit();
+                                return;
+                            }
+                        } catch (error) {
+                            localizedMessage('readError');
+                            stopCamera();
+                            return;
+                        }
+                        requestAnimationFrame(scanFrame);
+                    };
+                    requestAnimationFrame(scanFrame);
+                } catch (error) {
+                    localizedMessage('cameraError');
+                    stopCamera();
+                }
+            });
+
+            window.addEventListener('pagehide', stopCamera);
+        })();
+    </script>
+}

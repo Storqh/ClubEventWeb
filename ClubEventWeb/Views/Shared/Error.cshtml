@@ -1,0 +1,19 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Đã xảy ra lỗi";
+    ViewData["TitleEn"] = "An error occurred";
+}
+
+<h1 class="text-danger"><span class="lang-vi">Đã xảy ra lỗi.</span><span class="lang-en">Error.</span></h1>
+<h2 class="text-danger"><span class="lang-vi">Đã xảy ra lỗi khi xử lý yêu cầu của bạn.</span><span class="lang-en">An error occurred while processing your request.</span></h2>
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong><span class="lang-vi">Mã yêu cầu:</span><span class="lang-en">Request ID:</span></strong> <code>@Model.RequestId</code>
+    </p>
+}
+
+<h3><span class="lang-vi">Môi trường phát triển</span><span class="lang-en">Development mode</span></h3>
+<p><span class="lang-vi">Chuyển sang môi trường <strong>Development</strong> sẽ hiển thị thêm thông tin chi tiết về lỗi.</span><span class="lang-en">Switching to the <strong>Development</strong> environment will show more details about the error.</span></p>
+<p><span class="lang-vi"><strong>Không bật môi trường Development trên ứng dụng đã triển khai.</strong> Việc này có thể làm lộ thông tin nhạy cảm trong exception. Để gỡ lỗi cục bộ, đặt biến môi trường <strong>ASPNETCORE_ENVIRONMENT</strong> thành <strong>Development</strong> rồi khởi động lại ứng dụng.</span><span class="lang-en"><strong>Do not enable Development mode for deployed applications.</strong> It may expose sensitive exception details. For local debugging, set the <strong>ASPNETCORE_ENVIRONMENT</strong> environment variable to <strong>Development</strong> and restart the app.</span></p>

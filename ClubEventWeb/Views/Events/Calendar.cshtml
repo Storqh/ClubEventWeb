@@ -1,0 +1,67 @@
+@using System.Globalization
+@model EventCalendarViewModel
+@{
+    ViewData["Title"] = "Lịch sự kiện";
+    ViewData["TitleEn"] = "Event calendar";
+    var weekdays = new[]
+    {
+        (Vi: "Thứ 2", En: "Mon"), (Vi: "Thứ 3", En: "Tue"), (Vi: "Thứ 4", En: "Wed"),
+        (Vi: "Thứ 5", En: "Thu"), (Vi: "Thứ 6", En: "Fri"), (Vi: "Thứ 7", En: "Sat"), (Vi: "Chủ nhật", En: "Sun")
+    };
+    var englishMonth = Model.MonthStart.ToString("MMMM yyyy", CultureInfo.GetCultureInfo("en-US"));
+    var vietnameseMonth = $"Tháng {Model.MonthStart.Month}, {Model.MonthStart.Year}";
+}
+
+<div class="container mt-3 calendar-page">
+    <section class="calendar-hero mb-4">
+        <div class="calendar-heading">
+            <span class="calendar-heading-icon"><i class="fa-regular fa-calendar-days"></i></span>
+            <div>
+                <span class="calendar-eyebrow"><span class="lang-vi">LỊCH HOẠT ĐỘNG</span><span class="lang-en">EVENT SCHEDULE</span></span>
+                <h1 class="h2 fw-bold mb-1"><span class="lang-vi">Lịch sự kiện</span><span class="lang-en">Event calendar</span></h1>
+                <p class="text-muted mb-0"><span class="lang-vi">Theo dõi những hoạt động sắp diễn ra trong tháng.</span><span class="lang-en">Keep track of what's happening this month.</span></p>
+            </div>
+        </div>
+        <div class="calendar-nav" aria-label="Điều hướng lịch" data-label-vi="Điều hướng lịch" data-label-en="Calendar navigation">
+            <a asp-action="Calendar" asp-route-year="@Model.PreviousMonth.Year" asp-route-month="@Model.PreviousMonth.Month" class="btn btn-outline-primary" data-title-vi="Tháng trước" data-title-en="Previous month"><i class="fa-solid fa-chevron-left"></i></a>
+            <div class="calendar-month-title">
+                <span class="lang-vi">@vietnameseMonth</span><span class="lang-en">@englishMonth</span>
+            </div>
+            <a asp-action="Calendar" asp-route-year="@Model.NextMonth.Year" asp-route-month="@Model.NextMonth.Month" class="btn btn-outline-primary" data-title-vi="Tháng sau" data-title-en="Next month"><i class="fa-solid fa-chevron-right"></i></a>
+            <a asp-action="Calendar" class="btn btn-primary calendar-today"><i class="fa-solid fa-bullseye me-1"></i><span class="lang-vi">Tháng này</span><span class="lang-en">This month</span></a>
+        </div>
+    </section>
+
+    <div class="event-calendar">
+        <div class="calendar-weekdays">
+            @foreach (var weekday in weekdays)
+            {
+                <div><span class="lang-vi">@weekday.Vi</span><span class="lang-en">@weekday.En</span></div>
+            }
+        </div>
+        <div class="calendar-grid">
+            @foreach (var day in Model.Days)
+            {
+                <section class="calendar-day @(day.IsCurrentMonth ? "" : "calendar-day-muted") @(day.Date.Date == DateTime.Today ? "calendar-day-today" : "")" aria-label="@day.Date.ToString("yyyy-MM-dd")">
+                    <div class="calendar-day-header">
+                        <time datetime="@day.Date.ToString("yyyy-MM-dd")" class="calendar-day-number">@day.Date.Day</time>
+                        @if (day.Date.Date == DateTime.Today)
+                        {
+                            <span class="calendar-today-label"><span class="lang-vi">Hôm nay</span><span class="lang-en">Today</span></span>
+                        }
+                    </div>
+                    <div class="calendar-day-events">
+                        @foreach (var clubEvent in day.Events)
+                        {
+                            <a asp-action="Details" asp-route-id="@clubEvent.Id" class="calendar-event" title="@clubEvent.Title - @clubEvent.Location">
+                                <span class="calendar-event-time">@clubEvent.EventDate.ToString("HH:mm")</span>
+                                <span class="calendar-event-title">@clubEvent.Title</span>
+                                <span class="calendar-event-location"><i class="fa-solid fa-location-dot"></i> @clubEvent.Location</span>
+                            </a>
+                        }
+                    </div>
+                </section>
+            }
+        </div>
+    </div>
+</div>

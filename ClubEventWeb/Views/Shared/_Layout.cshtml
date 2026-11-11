@@ -1,0 +1,242 @@
+﻿@{
+    var pageTitleVi = ViewData["Title"]?.ToString() ?? "ClubEventWeb";
+    var pageTitleEn = ViewData["TitleEn"]?.ToString() ?? pageTitleVi;
+}
+<!DOCTYPE html>
+<html lang="vi" data-bs-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+        const savedTheme = localStorage.getItem('clubEventTheme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+            document.documentElement.setAttribute('data-bs-theme', savedTheme);
+        }
+    </script>
+    <title id="pageTitle" data-title-vi="@pageTitleVi" data-title-en="@pageTitleEn">@pageTitleVi - ClubEventWeb</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+    <div class="rain-background" aria-hidden="true">
+        <div class="cloud-layer">
+            <span class="cloud-bank cloud-bank-back"></span>
+            <span class="cloud-bank cloud-bank-mid"></span>
+            <span class="cloud-bank cloud-bank-front"></span>
+        </div>
+        <span class="rain-drop"></span><span class="rain-drop"></span><span class="rain-drop"></span><span class="rain-drop"></span>
+        <span class="rain-drop"></span><span class="rain-drop"></span><span class="rain-drop"></span><span class="rain-drop"></span>
+        <span class="rain-drop"></span><span class="rain-drop"></span><span class="rain-drop"></span><span class="rain-drop"></span>
+        <span class="rain-drop"></span><span class="rain-drop"></span><span class="rain-drop"></span><span class="rain-drop"></span>
+        <span class="rain-drop"></span><span class="rain-drop"></span><span class="rain-drop"></span><span class="rain-drop"></span>
+        <span class="rain-drop"></span><span class="rain-drop"></span><span class="rain-drop"></span><span class="rain-drop"></span>
+        <span class="rain-drop"></span><span class="rain-drop"></span><span class="rain-drop"></span><span class="rain-drop"></span>
+        <span class="rain-drop"></span><span class="rain-drop"></span><span class="rain-drop"></span><span class="rain-drop"></span>
+    </div>
+    <header>
+        <nav class="navbar navbar-expand-lg site-navbar px-4">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="brand-mark"><i class="fa-solid fa-calendar-check"></i></span> ClubEvent
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse justify-content-between" id="navbarSupportedContent">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Attendee" asp-action="Index">
+                                <i class="fa-solid fa-ticket"></i> <span class="lang-vi">Sự kiện</span><span class="lang-en" style="display:none;">Events</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Community" asp-action="Index">
+                                <i class="fa-solid fa-comments"></i> <span class="lang-vi">Bảng tin</span><span class="lang-en" style="display:none;">Community</span>
+                            </a>
+                        </li>
+                        @if (User.IsInRole(AppRoles.Student))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Attendee" asp-action="MyEvents">
+                                    <i class="fa-solid fa-ticket-simple"></i> <span class="lang-vi">Sự kiện của tôi</span><span class="lang-en" style="display:none;">My events</span>
+                                </a>
+                            </li>
+                        }
+                        @if (User.IsInRole(AppRoles.Admin) || User.IsInRole(AppRoles.CheckIn))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Events" asp-action="Index">
+                                    <i class="fa-solid fa-gauge-high"></i> <span class="lang-vi">Quản lý</span><span class="lang-en" style="display:none;">Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Events" asp-action="Calendar">
+                                    <i class="fa-regular fa-calendar-days"></i> <span class="lang-vi">Lịch</span><span class="lang-en" style="display:none;">Calendar</span>
+                                </a>
+                            </li>
+                        }
+                        @if (User.IsInRole(AppRoles.Admin))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Admin" asp-action="Staff">
+                                    <i class="fa-solid fa-users-gear"></i> <span class="lang-vi">Nhân viên</span><span class="lang-en" style="display:none;">Staff</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Admin" asp-action="Students">
+                                    <i class="fa-solid fa-user-graduate"></i> <span class="lang-vi">Sinh viên</span><span class="lang-en" style="display:none;">Students</span>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+
+                    <div class="d-flex align-items-center gap-2 navbar-tools">
+                        <button type="button" class="navbar-action navbar-action-neutral navbar-language-button" id="langToggleBtn" onclick="toggleLanguage()" data-label-vi="Chuyển ngôn ngữ" data-label-en="Change language" aria-label="Chuyển ngôn ngữ">
+                            <i class="fa-solid fa-globe" aria-hidden="true"></i><span id="currentLang">VIE</span>
+                        </button>
+
+                        <button type="button" class="lamp-control" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Bật giao diện tối" aria-pressed="false" title="Bật giao diện tối">
+                            <span class="lamp-cord"></span>
+                            <span class="lamp-bulb"><i class="fa-solid fa-lightbulb" id="themeIcon" aria-hidden="true"></i></span>
+                        </button>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <a class="navbar-action navbar-action-primary navbar-profile-link" asp-controller="Profile" asp-action="Details" asp-route-id="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value"><i class="fa-regular fa-user" aria-hidden="true"></i><span class="lang-vi">Hồ sơ</span><span class="lang-en" style="display:none;">Profile</span></a>
+                            <span class="navbar-user d-none d-lg-inline">@User.Identity.Name</span>
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                <button type="submit" class="navbar-action navbar-action-neutral"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i><span class="lang-vi">Đăng xuất</span><span class="lang-en" style="display:none;">Sign out</span></button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a asp-controller="Account" asp-action="Login" class="navbar-action navbar-action-primary"><i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i><span class="lang-vi">Đăng nhập</span><span class="lang-en" style="display:none;">Sign in</span></a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container page-container">
+        <main role="main" class="pb-3 main-container">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted py-3 text-center text-white">
+        <div class="container">
+            &copy; 2026 - ClubEventWeb - <span class="lang-vi">Hệ thống Quản lý & Điểm danh sự kiện</span><span class="lang-en" style="display:none;">Event Management & Check-in System</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <!-- Script đổi ngôn ngữ và giao diện sáng/tối -->
+    <script>
+        let currentLanguage = localStorage.getItem('clubEventLanguage') === 'en' ? 'en' : 'vi';
+
+        function applyLanguage(language) {
+            currentLanguage = language;
+            document.documentElement.lang = language;
+            $('.lang-vi').toggle(language === 'vi');
+            $('.lang-en').toggle(language === 'en');
+            $('#currentLang').text(language === 'en' ? 'ENG' : 'VIE');
+
+            const pageTitle = document.getElementById('pageTitle');
+            if (pageTitle) {
+                const title = pageTitle.dataset[language === 'en' ? 'titleEn' : 'titleVi'];
+                document.title = `${title} - ClubEventWeb`;
+            }
+
+            document.querySelectorAll('[data-placeholder-vi][data-placeholder-en]').forEach(element => {
+                element.placeholder = element.dataset[language === 'en' ? 'placeholderEn' : 'placeholderVi'];
+            });
+            document.querySelectorAll('option[data-vi][data-en]').forEach(element => {
+                element.textContent = element.dataset[language === 'en' ? 'en' : 'vi'];
+            });
+            document.querySelectorAll('[data-message-vi][data-message-en]').forEach(element => {
+                element.textContent = element.dataset[language === 'en' ? 'messageEn' : 'messageVi'];
+            });
+            document.querySelectorAll('[data-title-vi][data-title-en]').forEach(element => {
+                const localizedTitle = element.dataset[language === 'en' ? 'titleEn' : 'titleVi'];
+                element.title = localizedTitle;
+                element.setAttribute('aria-label', localizedTitle);
+            });
+            document.querySelectorAll('[data-label-vi][data-label-en]').forEach(element => {
+                const label = element.dataset[language === 'en' ? 'labelEn' : 'labelVi'];
+                element.setAttribute('aria-label', label);
+            });
+            document.querySelectorAll('[data-alt-vi][data-alt-en]').forEach(element => {
+                element.alt = element.dataset[language === 'en' ? 'altEn' : 'altVi'];
+            });
+            const validationTranslations = {
+                'Email hoặc mật khẩu không chính xác.': 'Incorrect email or password.',
+                'Tài khoản tạm khóa do đăng nhập sai nhiều lần. Vui lòng thử lại sau.': 'Your account is temporarily locked after too many failed attempts. Please try again later.',
+                'Khóa thiết lập không hợp lệ.': 'The setup key is invalid.',
+                'Mã sinh viên này đã đăng ký tham gia sự kiện trước đó.': 'This student ID is already registered for the event.',
+                'Vui lòng nhập họ tên.': 'Please enter your full name.',
+                'Vui lòng nhập mã sinh viên.': 'Please enter your student ID.',
+                'Vui lòng nhập email.': 'Please enter your email address.',
+                'Vui lòng nhập tên sự kiện.': 'Please enter an event title.',
+                'Vui lòng nhập địa điểm tổ chức.': 'Please enter an event location.',
+                'Sĩ số tối thiểu phải từ 0 trở lên.': 'Capacity must be zero or greater.'
+            };
+            document.querySelectorAll('.validation-summary-errors li, .field-validation-error').forEach(element => {
+                const sourceText = element.textContent.trim();
+                if (language === 'en' && validationTranslations[sourceText]) {
+                    element.textContent = validationTranslations[sourceText];
+                } else if (language === 'vi') {
+                    const vietnameseText = Object.keys(validationTranslations).find(key => validationTranslations[key] === sourceText);
+                    if (vietnameseText) element.textContent = vietnameseText;
+                }
+            });
+
+            const themeButton = document.getElementById('themeToggleBtn');
+            if (themeButton) {
+                const nextThemeAction = document.documentElement.getAttribute('data-bs-theme') === 'dark'
+                    ? (language === 'en' ? 'Switch to light mode' : 'Bật giao diện sáng')
+                    : (language === 'en' ? 'Switch to dark mode' : 'Bật giao diện tối');
+                themeButton.setAttribute('aria-label', nextThemeAction);
+                themeButton.setAttribute('title', nextThemeAction);
+                themeButton.setAttribute('aria-pressed', document.documentElement.getAttribute('data-bs-theme') === 'dark');
+            }
+            localStorage.setItem('clubEventLanguage', language);
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLanguage === 'vi' ? 'en' : 'vi');
+        }
+
+        applyLanguage(currentLanguage);
+
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const currentTheme = htmlEl.getAttribute('data-bs-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            htmlEl.setAttribute('data-bs-theme', newTheme);
+            localStorage.setItem('clubEventTheme', newTheme);
+
+            const button = document.getElementById('themeToggleBtn');
+            const nextAction = newTheme === 'dark'
+                ? (currentLanguage === 'en' ? 'Switch to light mode' : 'Bật giao diện sáng')
+                : (currentLanguage === 'en' ? 'Switch to dark mode' : 'Bật giao diện tối');
+            button.setAttribute('aria-label', nextAction);
+            button.setAttribute('title', nextAction);
+            button.setAttribute('aria-pressed', newTheme === 'dark');
+            button.classList.remove('is-pulled');
+            void button.offsetWidth;
+            button.classList.add('is-pulled');
+            window.setTimeout(() => button.classList.remove('is-pulled'), 1120);
+        }
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,101 @@
+@model StudentListViewModel
+@{
+    ViewData["Title"] = "Quản lý tài khoản sinh viên";
+    ViewData["TitleEn"] = "Student account management";
+}
+
+<div class="container mt-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h1 class="h2 fw-bold"><i class="fa-solid fa-user-graduate text-primary me-2"></i><span class="lang-vi">Tài khoản sinh viên</span><span class="lang-en">Student accounts</span></h1>
+            <p class="text-muted mb-0"><span class="lang-vi">Tạo tài khoản sinh viên. Mật khẩu tạm chỉ hiển thị một lần và sinh viên phải đổi khi đăng nhập lần đầu.</span><span class="lang-en">Create student accounts. Temporary passwords are shown only once and must be changed at first sign-in.</span></p>
+        </div>
+        <a asp-controller="Events" asp-action="Index" class="btn btn-outline-primary"><i class="fa-solid fa-arrow-left me-2"></i><span class="lang-vi">Quản lý sự kiện</span><span class="lang-en">Event management</span></a>
+    </div>
+
+    @if (TempData["StudentError"] is string studentError)
+    {
+        <div class="alert alert-danger">@studentError</div>
+    }
+    @if (TempData["StudentSuccess"] is string studentSuccess)
+    {
+        <div class="alert alert-success">@studentSuccess</div>
+    }
+    @if (TempData["CreatedStudentEmail"] is string createdEmail && TempData["TemporaryStudentPassword"] is string temporaryPassword)
+    {
+        <div class="alert alert-success">
+            <h2 class="h6 fw-bold"><span class="lang-vi">Đã tạo tài khoản sinh viên</span><span class="lang-en">Student account created</span></h2>
+            <p class="mb-1"><strong>Email:</strong> @createdEmail</p>
+            <p class="mb-1"><strong><span class="lang-vi">Mật khẩu tạm:</span><span class="lang-en">Temporary password:</span></strong> <code class="user-select-all">@temporaryPassword</code></p>
+            <small><span class="lang-vi">Hãy gửi thông tin này riêng cho sinh viên. Mật khẩu sẽ không hiển thị lại sau khi rời trang.</span><span class="lang-en">Share these credentials privately. The password will not be shown again after leaving this page.</span></small>
+        </div>
+    }
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card h-100">
+                <div class="card-body p-4">
+                    <h2 class="h5 fw-bold mb-3"><span class="lang-vi">Tạo tài khoản</span><span class="lang-en">Create account</span></h2>
+                    <form asp-action="CreateStudent" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                        <div class="mb-3">
+                            <label asp-for="NewStudent.Email" class="form-label">Email sinh viên</label>
+                            <input asp-for="NewStudent.Email" class="form-control" autocomplete="off" />
+                            <span asp-validation-for="NewStudent.Email" class="text-danger"></span>
+                        </div>
+                        <div class="alert alert-info small">
+                            <span class="lang-vi">Hệ thống tạo mật khẩu ngẫu nhiên đủ mạnh; sinh viên dùng email này để đăng nhập.</span>
+                            <span class="lang-en">A strong random temporary password will be generated; the student signs in with this email.</span>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100"><span class="lang-vi">Tạo tài khoản sinh viên</span><span class="lang-en">Create student account</span></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="card">
+                <div class="card-body p-4">
+                    <h2 class="h5 fw-bold mb-3"><span class="lang-vi">Tài khoản hiện có (@Model.Users.Count)</span><span class="lang-en">Existing accounts (@Model.Users.Count)</span></h2>
+                    @if (Model.Users.Count == 0)
+                    {
+                        <div class="empty-state py-4"><i class="fa-solid fa-user-graduate"></i><span class="lang-vi">Chưa có tài khoản sinh viên.</span><span class="lang-en">No student accounts yet.</span></div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive student-accounts-table-wrap">
+                            <table class="table align-middle student-accounts-table">
+                                <colgroup><col class="student-email-column" /><col class="student-role-column" /><col class="student-actions-column" /></colgroup>
+                                <thead><tr><th>Email</th><th><span class="lang-vi">Vai trò</span><span class="lang-en">Role</span></th><th class="text-end"><span class="lang-vi">Thao tác</span><span class="lang-en">Actions</span></th></tr></thead>
+                                <tbody>
+                                    @foreach (var user in Model.Users)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <form asp-action="EditStudent" method="post" class="student-email-form">
+                                                    <input type="hidden" name="UserId" value="@user.Id" />
+                                                    <input type="email" name="Email" value="@user.Email" class="form-control" required aria-label="Email sinh viên" />
+                                                    <button type="submit" class="btn btn-sm btn-outline-primary student-table-action"><i class="fa-solid fa-floppy-disk me-1"></i><span class="lang-vi">Lưu</span><span class="lang-en">Save</span></button>
+                                                </form>
+                                            </td>
+                                            <td><span class="badge text-bg-primary"><span class="lang-vi">Sinh viên</span><span class="lang-en">Student</span></span></td>
+                                            <td class="text-end">
+                                                <form asp-action="DeleteStudent" method="post" class="d-inline" data-confirm-vi="Xóa tài khoản sinh viên này? Các bản ghi đăng ký sự kiện vẫn được giữ lại." data-confirm-en="Delete this student account? Event registration records will be kept." onsubmit="return confirm(currentLanguage === 'en' ? this.dataset.confirmEn : this.dataset.confirmVi);">
+                                                    <input type="hidden" name="userId" value="@user.Id" />
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger student-table-action"><i class="fa-solid fa-trash-can me-1"></i><span class="lang-vi">Xóa</span><span class="lang-en">Delete</span></button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

@@ -1,0 +1,82 @@
+﻿@model IEnumerable<ClubEventWeb.Models.Event>
+
+@{
+    ViewData["Title"] = "Cổng đăng ký sự kiện";
+    ViewData["TitleEn"] = "Student event portal";
+}
+
+<div class="container mt-4">
+    <div class="text-center mb-5 attendee-page-header">
+        <h1 class="fw-bold text-dark">
+            <i class="fa-solid fa-ticket text-primary me-2"></i>
+            <span class="lang-vi">Sự Kiện Sắp Diễn Ra</span>
+            <span class="lang-en" style="display:none;">Upcoming Club Events</span>
+        </h1>
+        <p class="text-muted">
+            <span class="lang-vi">Chọn sự kiện bạn muốn tham gia và điền thông tin đăng ký nhanh chóng</span>
+            <span class="lang-en" style="display:none;">Select an event and register your participation instantly</span>
+        </p>
+    </div>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger shadow-sm border-0 rounded-4">@TempData["Error"]</div>
+    }
+
+    <form asp-action="Index" method="get" class="filter-panel mb-4">
+        <div class="row g-3 align-items-end">
+            <div class="col-lg-6"><label for="search" class="form-label"><span class="lang-vi">Tìm theo tên hoặc địa điểm</span><span class="lang-en">Search by title or location</span></label><input id="search" name="search" value="@ViewBag.Search" class="form-control" placeholder="Ví dụ: workshop, hội trường..." data-placeholder-vi="Ví dụ: workshop, hội trường..." data-placeholder-en="e.g. workshop, auditorium..." /></div>
+            <div class="col-sm-6 col-lg-2"><label for="from" class="form-label"><span class="lang-vi">Từ ngày</span><span class="lang-en">From</span></label><input id="from" name="from" type="date" value="@ViewBag.From" class="form-control" /></div>
+            <div class="col-sm-6 col-lg-2"><label for="to" class="form-label"><span class="lang-vi">Đến ngày</span><span class="lang-en">To</span></label><input id="to" name="to" type="date" value="@ViewBag.To" class="form-control" /></div>
+            <div class="col-lg-2 d-flex gap-2"><button class="btn btn-primary flex-grow-1" type="submit"><span class="lang-vi">Tìm</span><span class="lang-en">Search</span></button><a asp-action="Index" class="btn btn-outline-secondary"><span class="lang-vi">Xóa</span><span class="lang-en">Clear</span></a></div>
+        </div>
+    </form>
+
+    <div class="row">
+        @if (!Model.Any())
+        {
+            <div class="col-12">
+                <div class="empty-state">
+                    <i class="fa-regular fa-calendar-xmark"></i>
+                    <h2 class="h5"><span class="lang-vi">Hiện chưa có sự kiện mở đăng ký</span><span class="lang-en" style="display:none;">No events are open for registration</span></h2>
+                    <p class="mb-0"><span class="lang-vi">Vui lòng quay lại sau để khám phá các hoạt động mới.</span><span class="lang-en" style="display:none;">Please check back later for new activities.</span></p>
+                </div>
+            </div>
+        }
+        else
+        {
+            @foreach (var item in Model)
+            {
+                <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm border-0 rounded-4 transition-hover">
+                    <div class="card-body p-4 d-flex flex-column">
+                        @{ var seatsRemaining = item.MaxCapacity == 0 ? int.MaxValue : item.MaxCapacity - item.Attendees.Count(a => !a.IsCancelled && !a.IsWaitlisted); }
+                        @if (seatsRemaining <= 0)
+                        {
+                            <span class="badge text-bg-warning align-self-start mb-2"><span class="lang-vi">Đăng ký vào danh sách chờ</span><span class="lang-en">Join the waitlist</span></span>
+                        }
+                        else if (item.MaxCapacity > 0)
+                        {
+                            <span class="badge text-bg-success align-self-start mb-2"><span class="lang-vi">Còn @seatsRemaining chỗ</span><span class="lang-en">@seatsRemaining seats left</span></span>
+                        }
+                        <h4 class="card-title fw-bold text-primary mb-3">@item.Title</h4>
+                        <p class="card-text text-muted flex-grow-1">@item.Description</p>
+                        
+                        <ul class="list-unstyled text-secondary small mt-3 mb-4">
+                            <li class="mb-2"><i class="fa-regular fa-calendar-days text-info me-2"></i><strong><span class="lang-vi">Thời gian:</span><span class="lang-en">Time:</span></strong> <span class="lang-vi">@item.EventDate.ToString("dd/MM/yyyy HH:mm")</span><span class="lang-en">@item.EventDate.ToString("MMM d, yyyy h:mm tt", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</span></li>
+                            <li class="mb-2"><i class="fa-solid fa-location-dot text-danger me-2"></i><strong><span class="lang-vi">Địa điểm:</span><span class="lang-en">Location:</span></strong> @item.Location</li>
+                            <li><i class="fa-solid fa-users text-success me-2"></i><strong><span class="lang-vi">Sĩ số tối đa:</span><span class="lang-en">Capacity:</span></strong> @if (item.MaxCapacity == 0) { <span class="lang-vi">Không giới hạn</span><span class="lang-en">Unlimited</span> } else { @item.MaxCapacity }</li>
+                        </ul>
+
+                        <a asp-action="Register" asp-route-eventId="@item.Id" class="btn btn-success w-100 py-2 fw-semibold">
+                            <i class="fa-solid fa-right-to-bracket me-2"></i>
+                            <span class="lang-vi">Đăng Ký Tham Gia Ngay</span>
+                            <span class="lang-en" style="display:none;">Register Now</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            }
+        }
+    </div>
+</div>

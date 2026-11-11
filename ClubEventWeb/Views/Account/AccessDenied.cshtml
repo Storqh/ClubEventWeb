@@ -1,0 +1,11 @@
+@{
+    ViewData["Title"] = "Không có quyền truy cập";
+    ViewData["TitleEn"] = "Access denied";
+}
+
+<div class="empty-state">
+    <i class="fa-solid fa-lock"></i>
+    <h1 class="h4"><span class="lang-vi">Bạn không có quyền truy cập trang này</span><span class="lang-en">You don't have permission to access this page.</span></h1>
+    <p><span class="lang-vi">Vui lòng đăng nhập bằng tài khoản có quyền phù hợp.</span><span class="lang-en">Please sign in with an account that has the required access.</span></p>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary"><span class="lang-vi">Về trang chủ</span><span class="lang-en">Go to home</span></a>
+</div>

@@ -1,0 +1,47 @@
+@model ClubEventWeb.Models.Event
+
+@{
+    ViewData["Title"] = "Chi tiết sự kiện";
+    ViewData["TitleEn"] = "Event details";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4"><i class="fa-solid fa-circle-info text-primary me-2"></i><span class="lang-vi">Chi tiết sự kiện</span><span class="lang-en">Event details</span></h2>
+    <div class="card p-4 p-md-5">
+        <dl class="row event-detail-list">
+            <dt class="col-sm-3"><span class="lang-vi">Tên sự kiện</span><span class="lang-en">Event title</span></dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Title)
+            </dd>
+            
+            <dt class="col-sm-3"><span class="lang-vi">Mô tả chi tiết</span><span class="lang-en">Description</span></dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Description)
+            </dd>
+            
+            <dt class="col-sm-3"><span class="lang-vi">Thời gian tổ chức</span><span class="lang-en">Event date and time</span></dt>
+            <dd class="col-sm-9">
+                <span class="lang-vi">@Model.EventDate.ToString("dd/MM/yyyy HH:mm")</span><span class="lang-en">@Model.EventDate.ToString("MMM d, yyyy h:mm tt", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</span>
+            </dd>
+            
+            <dt class="col-sm-3"><span class="lang-vi">Địa điểm</span><span class="lang-en">Location</span></dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Location)
+            </dd>
+            
+            <dt class="col-sm-3"><span class="lang-vi">Sĩ số tối đa</span><span class="lang-en">Maximum capacity</span></dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.MaxCapacity)
+            </dd>
+            
+            <dt class="col-sm-3"><span class="lang-vi">Trạng thái đăng ký</span><span class="lang-en">Registration status</span></dt>
+            <dd class="col-sm-9">
+                @if (Model.IsActive) { <span class="lang-vi">Đang mở</span><span class="lang-en">Open</span> } else { <span class="lang-vi">Đã đóng</span><span class="lang-en">Closed</span> }
+            </dd>
+        </dl>
+    </div>
+    <div class="mt-3">
+        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning"><span class="lang-vi">Chỉnh sửa</span><span class="lang-en">Edit</span></a> |
+        <a asp-action="Index" class="btn btn-secondary"><span class="lang-vi">Quay lại danh sách</span><span class="lang-en">Back to events</span></a>
+    </div>
+</div>

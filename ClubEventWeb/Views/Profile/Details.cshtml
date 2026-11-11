@@ -1,0 +1,49 @@
+@model ProfileCardViewModel
+@{
+    ViewData["Title"] = Model.DisplayName;
+    ViewData["TitleEn"] = Model.DisplayName;
+    var roleClass = Model.Role == AppRoles.Admin ? "profile-role-admin" : Model.Role == AppRoles.CheckIn ? "profile-role-checkin" : "profile-role-student";
+}
+
+<section class="profile-page profile-details-page">
+    <a asp-action="Index" class="profile-back-link"><i class="fa-solid fa-arrow-left me-2"></i><span class="lang-vi">Danh sách thành viên</span><span class="lang-en">All members</span></a>
+    <article class="card profile-details-card">
+        <div class="profile-cover"></div>
+        <div class="card-body">
+            @if (!string.IsNullOrWhiteSpace(Model.AvatarUrl))
+            {
+                <img class="profile-avatar profile-avatar-large" src="@Model.AvatarUrl" alt="Ảnh đại diện của @Model.DisplayName" />
+            }
+            else
+            {
+                <span class="profile-avatar profile-avatar-large profile-avatar-placeholder"><i class="fa-solid fa-user"></i></span>
+            }
+            <div class="profile-details-heading">
+                <div>
+                    <h1 class="h2 fw-bold mb-2">@Model.DisplayName</h1>
+                    <span class="profile-role-badge @roleClass">
+                        @if (Model.Role == AppRoles.Admin) { <span class="lang-vi">Quản trị viên</span><span class="lang-en">Administrator</span> }
+                        else if (Model.Role == AppRoles.CheckIn) { <span class="lang-vi">Nhân viên Check-in</span><span class="lang-en">Check-in staff</span> }
+                        else { <span class="lang-vi">Sinh viên</span><span class="lang-en">Student</span> }
+                    </span>
+                </div>
+                @if (Model.CanEdit)
+                {
+                    <a asp-action="Edit" asp-route-id="@Model.UserId" class="btn btn-outline-primary"><i class="fa-solid fa-pen me-2"></i><span class="lang-vi">Sửa hồ sơ</span><span class="lang-en">Edit profile</span></a>
+                }
+            </div>
+            <section class="profile-bio-section">
+                <h2 class="h6 fw-bold"><i class="fa-regular fa-user me-2"></i><span class="lang-vi">Giới thiệu</span><span class="lang-en">About</span></h2>
+                @if (string.IsNullOrWhiteSpace(Model.Bio))
+                {
+                    <p class="text-muted mb-0"><span class="lang-vi">Thành viên này chưa thêm phần giới thiệu.</span><span class="lang-en">This member has not added an introduction yet.</span></p>
+                }
+                else
+                {
+                    <p class="profile-bio-text mb-0">@Model.Bio</p>
+                }
+            </section>
+            <div class="profile-privacy-note"><i class="fa-solid fa-shield-halved me-2"></i><span class="lang-vi">Email, số điện thoại và mã sinh viên không hiển thị công khai.</span><span class="lang-en">Email, phone number, and student ID are kept private.</span></div>
+        </div>
+    </article>
+</section>

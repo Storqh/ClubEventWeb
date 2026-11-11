@@ -1,0 +1,73 @@
+@model ProfileDirectoryViewModel
+@{
+    ViewData["Title"] = "Thành viên câu lạc bộ";
+    ViewData["TitleEn"] = "Club members";
+}
+
+<section class="profile-page">
+    <header class="calendar-hero profile-hero">
+        <div class="calendar-heading">
+            <span class="calendar-heading-icon"><i class="fa-solid fa-users"></i></span>
+            <div>
+                <span class="calendar-eyebrow"><span class="lang-vi">CỘNG ĐỒNG CÂU LẠC BỘ</span><span class="lang-en">CLUB COMMUNITY</span></span>
+                <h1 class="h2 fw-bold mb-1"><span class="lang-vi">Thành viên</span><span class="lang-en">Members</span></h1>
+                <p class="text-muted mb-0"><span class="lang-vi">Xem hồ sơ và tìm hiểu về các thành viên câu lạc bộ.</span><span class="lang-en">Meet the people in your club community.</span></p>
+            </div>
+        </div>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-action="Edit" class="btn btn-primary"><i class="fa-solid fa-user-pen me-2"></i><span class="lang-vi">Chỉnh sửa hồ sơ</span><span class="lang-en">Edit profile</span></a>
+        }
+    </header>
+
+    <div class="profile-directory-heading">
+        <h2 class="h4 fw-bold mb-1"><span class="lang-vi">Danh sách thành viên</span><span class="lang-en">Community members</span></h2>
+        <span class="profile-count"><i class="fa-solid fa-users me-2"></i>@Model.Members.Count</span>
+    </div>
+
+    @if (Model.Members.Count == 0)
+    {
+        <div class="profile-empty card"><i class="fa-solid fa-user-group"></i><p class="mb-0"><span class="lang-vi">Chưa có thành viên nào để hiển thị.</span><span class="lang-en">There are no members to display yet.</span></p></div>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var member in Model.Members)
+            {
+                <div class="col-12 col-sm-6 col-xl-4">
+                    <article class="card profile-member-card h-100">
+                        <div class="card-body">
+                            <a asp-action="Details" asp-route-id="@member.UserId" class="profile-member-link">
+                                @if (!string.IsNullOrWhiteSpace(member.AvatarUrl))
+                                {
+                                    <img class="profile-avatar profile-avatar-card" src="@member.AvatarUrl" alt="Ảnh đại diện" />
+                                }
+                                else
+                                {
+                                    <span class="profile-avatar profile-avatar-card profile-avatar-placeholder"><i class="fa-solid fa-user"></i></span>
+                                }
+                                <span class="profile-member-text">
+                                    <strong>@member.DisplayName</strong>
+                                    <span class="profile-role-badge @(member.Role == AppRoles.Admin ? "profile-role-admin" : member.Role == AppRoles.CheckIn ? "profile-role-checkin" : "profile-role-student")">
+                                        @if (member.Role == AppRoles.Admin) { <span class="lang-vi">Quản trị viên</span><span class="lang-en">Administrator</span> }
+                                        else if (member.Role == AppRoles.CheckIn) { <span class="lang-vi">Nhân viên Check-in</span><span class="lang-en">Check-in staff</span> }
+                                        else { <span class="lang-vi">Sinh viên</span><span class="lang-en">Student</span> }
+                                    </span>
+                                </span>
+                                <i class="fa-solid fa-chevron-right profile-member-arrow"></i>
+                            </a>
+                            @if (!string.IsNullOrWhiteSpace(member.Bio))
+                            {
+                                <p class="profile-member-bio">@member.Bio</p>
+                            }
+                            else
+                            {
+                                <p class="profile-member-bio text-muted"><span class="lang-vi">Chưa có phần giới thiệu.</span><span class="lang-en">No introduction added.</span></p>
+                            }
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    }
+</section>
