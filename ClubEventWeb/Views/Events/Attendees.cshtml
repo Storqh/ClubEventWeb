@@ -31,7 +31,7 @@
         <div class="col-6 col-lg-3"><div class="stat-card"><span class="stat-label"><span class="lang-vi">Đã xác nhận</span><span class="lang-en">Registered</span></span><strong>@Model.Attendees.Count(a => !a.IsCancelled && !a.IsWaitlisted)</strong></div></div>
         <div class="col-6 col-lg-3"><div class="stat-card"><span class="stat-label"><span class="lang-vi">Đã check-in</span><span class="lang-en">Checked in</span></span><strong>@Model.Attendees.Count(a => !a.IsCancelled && !a.IsWaitlisted && a.IsCheckedIn)</strong></div></div>
         <div class="col-6 col-lg-3"><div class="stat-card"><span class="stat-label"><span class="lang-vi">Danh sách chờ</span><span class="lang-en">Waitlist</span></span><strong>@Model.Attendees.Count(a => a.IsWaitlisted && !a.IsCancelled)</strong></div></div>
-        <strong>@if (Model.MaxCapacity == 0) { <span class="lang-vi">Không giới hạn</span><span class="lang-en">Unlimited</span> } else { @Model.MaxCapacity }</strong>
+        <div class="col-6 col-lg-3"><div class="stat-card"><span class="stat-label"><span class="lang-vi">Sĩ số tối đa</span><span class="lang-en">Max capacity</span></span><strong>@if (Model.MaxCapacity == 0) { <span class="lang-vi">Không giới hạn</span><span class="lang-en">Unlimited</span> } else { @Model.MaxCapacity }</strong></div></div>
     </div>
 
     @if (TempData["Success"] != null)

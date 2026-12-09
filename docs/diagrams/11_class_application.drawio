@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-08T06:00:00.000Z" agent="ClubEventWeb" version="24.7.17" type="device">
+  <diagram id="class_app" name="Class Diagram Application MVC">
+    <mxGraphModel dx="1200" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="960" pageHeight="1160" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+      <mxCell id="v_2" value="BIỂU ĐỒ LỚP TẦNG ỨNG DỤNG MVC &amp; DỊCH VỤ – CLUBEVENTWEB (UML 2.X)" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Times New Roman;fontSize=17;fontStyle=1;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+        <mxGeometry x="20" y="14" width="920" height="32" as="geometry" />
+      </mxCell>
+      <mxCell id="v_3" value="«DbContext»&#xa;ClubEventDbContext" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=0;fillColor=#E6E6E6;strokeColor=#000000;strokeWidth=1.2;swimlaneFillColor=#FFFFFF;fontFamily=Times New Roman;fontSize=12.5;fontColor=#000000;" vertex="1" parent="1">
+        <mxGeometry x="28" y="66" width="286" height="152" as="geometry" />
+      </mxCell>
+      <mxCell id="v_4" value="+ Events : DbSet&lt;Event&gt;&#xa;+ Attendees : DbSet&lt;Attendee&gt;&#xa;+ ClubPosts : DbSet&lt;ClubPost&gt;&#xa;+ ClubPostComments : DbSet&lt;...&gt;" style="text;strokeColor=#000000;strokeWidth=0.8;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_3">
+        <mxGeometry x="0" y="42" width="286" height="82" as="geometry" />
+      </mxCell>
+      <mxCell id="v_5" value="# OnModelCreating(builder)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_3">
+        <mxGeometry x="0" y="124" width="286" height="28" as="geometry" />
+      </mxCell>
+      <mxCell id="v_6" value="«IdentityDbContext»&#xa;AuthDbContext" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=0;fillColor=#E6E6E6;strokeColor=#000000;strokeWidth=1.2;swimlaneFillColor=#FFFFFF;fontFamily=Times New Roman;fontSize=12.5;fontColor=#000000;" vertex="1" parent="1">
+        <mxGeometry x="338" y="66" width="286" height="134" as="geometry" />
+      </mxCell>
+      <mxCell id="v_7" value="+ Users : DbSet&lt;IdentityUser&gt;&#xa;+ Roles : DbSet&lt;IdentityRole&gt;&#xa;+ UserClaims : DbSet&lt;...&gt;" style="text;strokeColor=#000000;strokeWidth=0.8;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_6">
+        <mxGeometry x="0" y="42" width="286" height="64" as="geometry" />
+      </mxCell>
+      <mxCell id="v_8" value="# OnModelCreating(builder)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_6">
+        <mxGeometry x="0" y="106" width="286" height="28" as="geometry" />
+      </mxCell>
+      <mxCell id="v_9" value="«interface»&#xa;IEventEmailService" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.2;swimlaneFillColor=#FFFFFF;fontFamily=Times New Roman;fontSize=12.5;fontColor=#000000;" vertex="1" parent="1">
+        <mxGeometry x="648" y="66" width="288" height="108" as="geometry" />
+      </mxCell>
+      <mxCell id="v_10" value="" style="text;strokeColor=#000000;strokeWidth=0.8;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_9">
+        <mxGeometry x="0" y="42" width="288" height="20" as="geometry" />
+      </mxCell>
+      <mxCell id="v_11" value="+ SendRegistrationConfirmationAsync(...)&#xa;+ SendWaitlistPromotionAsync(...)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_9">
+        <mxGeometry x="0" y="62" width="288" height="46" as="geometry" />
+      </mxCell>
+      <mxCell id="v_12" value="«IHealthCheck»&#xa;EmailConfigurationHealthCheck" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=0;fillColor=#E6E6E6;strokeColor=#000000;strokeWidth=1.2;swimlaneFillColor=#FFFFFF;fontFamily=Times New Roman;fontSize=12.5;fontColor=#000000;" vertex="1" parent="1">
+        <mxGeometry x="28" y="274" width="344" height="98" as="geometry" />
+      </mxCell>
+      <mxCell id="v_13" value="- _options : EmailSmtpOptions" style="text;strokeColor=#000000;strokeWidth=0.8;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_12">
+        <mxGeometry x="0" y="42" width="344" height="28" as="geometry" />
+      </mxCell>
+      <mxCell id="v_14" value="+ CheckHealthAsync(ctx) : Task" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_12">
+        <mxGeometry x="0" y="70" width="344" height="28" as="geometry" />
+      </mxCell>
+      <mxCell id="v_15" value="«Service / MailKit»&#xa;SmtpEventEmailService" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=0;fillColor=#E6E6E6;strokeColor=#000000;strokeWidth=1.2;swimlaneFillColor=#FFFFFF;fontFamily=Times New Roman;fontSize=12.5;fontColor=#000000;" vertex="1" parent="1">
+        <mxGeometry x="648" y="250" width="288" height="116" as="geometry" />
+      </mxCell>
+      <mxCell id="v_16" value="- _options : EmailSmtpOptions" style="text;strokeColor=#000000;strokeWidth=0.8;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_15">
+        <mxGeometry x="0" y="42" width="288" height="28" as="geometry" />
+      </mxCell>
+      <mxCell id="v_17" value="+ SendRegistrationConfirmationAsync(...)&#xa;+ SendWaitlistPromotionAsync(...)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_15">
+        <mxGeometry x="0" y="70" width="288" height="46" as="geometry" />
+      </mxCell>
+      <mxCell id="v_18" value="«Controller»&#xa;HomeController" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=0;fillColor=#E6E6E6;strokeColor=#000000;strokeWidth=1.2;swimlaneFillColor=#FFFFFF;fontFamily=Times New Roman;fontSize=12.5;fontColor=#000000;" vertex="1" parent="1">
+        <mxGeometry x="28" y="468" width="210" height="126" as="geometry" />
+      </mxCell>
+      <mxCell id="v_19" value="" style="text;strokeColor=#000000;strokeWidth=0.8;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_18">
+        <mxGeometry x="0" y="42" width="210" height="20" as="geometry" />
+      </mxCell>
+      <mxCell id="v_20" value="+ Index() : IActionResult&#xa;+ Privacy() : IActionResult&#xa;+ Error() : IActionResult" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_18">
+        <mxGeometry x="0" y="62" width="210" height="64" as="geometry" />
+      </mxCell>
+      <mxCell id="v_21" value="«Controller»&#xa;AccountController" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=0;fillColor=#E6E6E6;strokeColor=#000000;strokeWidth=1.2;swimlaneFillColor=#FFFFFF;fontFamily=Times New Roman;fontSize=12.5;fontColor=#000000;" vertex="1" parent="1">
+        <mxGeometry x="254" y="468" width="224" height="162" as="geometry" />
+      </mxCell>
+      <mxCell id="v_22" value="" style="text;strokeColor=#000000;strokeWidth=0.8;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_21">
+        <mxGeometry x="0" y="42" width="224" height="20" as="geometry" />
+      </mxCell>
+      <mxCell id="v_23" value="+ Login() : IActionResult&#xa;+ SetupAdmin() : Task&#xa;+ ChangeInitialPassword()&#xa;+ Logout() : Task&#xa;+ AccessDenied()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_21">
+        <mxGeometry x="0" y="62" width="224" height="100" as="geometry" />
+      </mxCell>
+      <mxCell id="v_24" value="«Controller»&#xa;AdminController" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=0;fillColor=#E6E6E6;strokeColor=#000000;strokeWidth=1.2;swimlaneFillColor=#FFFFFF;fontFamily=Times New Roman;fontSize=12.5;fontColor=#000000;" vertex="1" parent="1">
+        <mxGeometry x="494" y="468" width="220" height="180" as="geometry" />
+      </mxCell>
+      <mxCell id="v_25" value="" style="text;strokeColor=#000000;strokeWidth=0.8;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_24">
+        <mxGeometry x="0" y="42" width="220" height="20" as="geometry" />
+      </mxCell>
+      <mxCell id="v_26" value="+ Staff() : Task&#xa;+ AddStaff() : Task&#xa;+ Students() : Task&#xa;+ CreateStudent() : Task&#xa;+ UpdateStudentEmail()&#xa;+ DeleteStudent() : Task" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_24">
+        <mxGeometry x="0" y="62" width="220" height="118" as="geometry" />
+      </mxCell>
+      <mxCell id="v_27" value="«Controller»&#xa;EventsController" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=0;fillColor=#E6E6E6;strokeColor=#000000;strokeWidth=1.2;swimlaneFillColor=#FFFFFF;fontFamily=Times New Roman;fontSize=12.5;fontColor=#000000;" vertex="1" parent="1">
+        <mxGeometry x="730" y="468" width="206" height="216" as="geometry" />
+      </mxCell>
+      <mxCell id="v_28" value="" style="text;strokeColor=#000000;strokeWidth=0.8;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_27">
+        <mxGeometry x="0" y="42" width="206" height="20" as="geometry" />
+      </mxCell>
+      <mxCell id="v_29" value="+ Index() : Task&#xa;+ Calendar() : Task&#xa;+ Create() : Task&#xa;+ Edit() : Task&#xa;+ Attendees() : Task&#xa;+ CheckInQr() : Task&#xa;+ CancelRegistration()&#xa;+ ExportAttendees()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_27">
+        <mxGeometry x="0" y="62" width="206" height="154" as="geometry" />
+      </mxCell>
+      <mxCell id="v_30" value="«Controller»&#xa;AttendeeController" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=0;fillColor=#E6E6E6;strokeColor=#000000;strokeWidth=1.2;swimlaneFillColor=#FFFFFF;fontFamily=Times New Roman;fontSize=12.5;fontColor=#000000;" vertex="1" parent="1">
+        <mxGeometry x="28" y="766" width="288" height="162" as="geometry" />
+      </mxCell>
+      <mxCell id="v_31" value="" style="text;strokeColor=#000000;strokeWidth=0.8;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_30">
+        <mxGeometry x="0" y="42" width="288" height="20" as="geometry" />
+      </mxCell>
+      <mxCell id="v_32" value="+ Index() : Task&lt;IActionResult&gt;&#xa;+ Register(model) : Task&#xa;+ Success(id, token) : Task&#xa;+ QrCode(id, token) : IActionResult&#xa;+ MyEvents() : Task&lt;IActionResult&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_30">
+        <mxGeometry x="0" y="62" width="288" height="100" as="geometry" />
+      </mxCell>
+      <mxCell id="v_33" value="«Controller»&#xa;CommunityController" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=0;fillColor=#E6E6E6;strokeColor=#000000;strokeWidth=1.2;swimlaneFillColor=#FFFFFF;fontFamily=Times New Roman;fontSize=12.5;fontColor=#000000;" vertex="1" parent="1">
+        <mxGeometry x="336" y="766" width="288" height="180" as="geometry" />
+      </mxCell>
+      <mxCell id="v_34" value="" style="text;strokeColor=#000000;strokeWidth=0.8;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_33">
+        <mxGeometry x="0" y="42" width="288" height="20" as="geometry" />
+      </mxCell>
+      <mxCell id="v_35" value="+ Index(page) : Task&#xa;+ Details(id) : Task&#xa;+ CreatePost(model) : Task&#xa;+ EditPost(model) : Task&#xa;+ DeletePost(id) : Task&#xa;+ AddComment(model) : Task" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_33">
+        <mxGeometry x="0" y="62" width="288" height="118" as="geometry" />
+      </mxCell>
+      <mxCell id="v_36" value="«Controller»&#xa;ProfileController" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=0;fillColor=#E6E6E6;strokeColor=#000000;strokeWidth=1.2;swimlaneFillColor=#FFFFFF;fontFamily=Times New Roman;fontSize=12.5;fontColor=#000000;" vertex="1" parent="1">
+        <mxGeometry x="644" y="766" width="292" height="144" as="geometry" />
+      </mxCell>
+      <mxCell id="v_37" value="" style="text;strokeColor=#000000;strokeWidth=0.8;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_36">
+        <mxGeometry x="0" y="42" width="292" height="20" as="geometry" />
+      </mxCell>
+      <mxCell id="v_38" value="+ Index() : Task&lt;IActionResult&gt;&#xa;+ Details(id) : Task&#xa;+ Edit(id) : Task&#xa;+ Edit(model, avatarFile) : Task" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;whiteSpace=wrap;overflow=hidden;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="v_36">
+        <mxGeometry x="0" y="62" width="292" height="82" as="geometry" />
+      </mxCell>
+      <mxCell id="e_39" value="realizes" style="edgeStyle=orthogonalEdgeStyle;html=0;dashed=1;dashPattern=5 4;endArrow=block;endFill=0;endSize=10;strokeColor=#000000;strokeWidth=1.2;exitX=0.5;exitY=0;entryX=0.5;entryY=1;fontFamily=Times New Roman;fontSize=12;fontStyle=2;fontColor=#000000;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_15" target="v_9">
+        <mxGeometry relative="1" as="geometry">
+        </mxGeometry>
+      </mxCell>
+      <mxCell id="e_40" value="" style="edgeStyle=orthogonalEdgeStyle;html=0;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;strokeColor=#000000;strokeWidth=1.0;fontFamily=Times New Roman;fontSize=12;fontStyle=2;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="v_3" target="v_18">
+        <mxGeometry relative="1" as="geometry">
+          <Array as="points">
+            <mxPoint x="326" y="150" />
+            <mxPoint x="326" y="248" />
+            <mxPoint x="414" y="248" />
+            <mxPoint x="414" y="434" />
+            <mxPoint x="133" y="434" />
+          </Array>
+        </mxGeometry>
+      </mxCell>
+      <mxCell id="e_41" value="«use» Dependency Injection" style="edgeStyle=orthogonalEdgeStyle;html=0;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;strokeColor=#000000;strokeWidth=1.0;fontFamily=Times New Roman;fontSize=12;fontStyle=2;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="v_6" target="v_21">
+        <mxGeometry relative="1" as="geometry">
+          <Array as="points">
+            <mxPoint x="481" y="434" />
+            <mxPoint x="366" y="434" />
+          </Array>
+        </mxGeometry>
+      </mxCell>
+      <mxCell id="e_42" value="" style="edgeStyle=orthogonalEdgeStyle;html=0;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;strokeColor=#000000;strokeWidth=1.0;fontFamily=Times New Roman;fontSize=12;fontStyle=2;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="v_6" target="v_24">
+        <mxGeometry relative="1" as="geometry">
+          <Array as="points">
+            <mxPoint x="481" y="434" />
+            <mxPoint x="604" y="434" />
+          </Array>
+        </mxGeometry>
+      </mxCell>
+      <mxCell id="e_43" value="" style="edgeStyle=orthogonalEdgeStyle;html=0;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;strokeColor=#000000;strokeWidth=1.0;fontFamily=Times New Roman;fontSize=12;fontStyle=2;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="v_15" target="v_27">
+        <mxGeometry relative="1" as="geometry">
+          <Array as="points">
+            <mxPoint x="792" y="434" />
+            <mxPoint x="833" y="434" />
+          </Array>
+        </mxGeometry>
+      </mxCell>
+      <mxCell id="e_44" value="" style="edgeStyle=orthogonalEdgeStyle;html=0;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;strokeColor=#000000;strokeWidth=1.0;fontFamily=Times New Roman;fontSize=12;fontStyle=2;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="v_6" target="v_30">
+        <mxGeometry relative="1" as="geometry">
+          <Array as="points">
+            <mxPoint x="481" y="734" />
+            <mxPoint x="172" y="734" />
+          </Array>
+        </mxGeometry>
+      </mxCell>
+      <mxCell id="e_45" value="" style="edgeStyle=orthogonalEdgeStyle;html=0;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;strokeColor=#000000;strokeWidth=1.0;fontFamily=Times New Roman;fontSize=12;fontStyle=2;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="v_6" target="v_33">
+        <mxGeometry relative="1" as="geometry">
+        </mxGeometry>
+      </mxCell>
+      <mxCell id="e_46" value="" style="edgeStyle=orthogonalEdgeStyle;html=0;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;strokeColor=#000000;strokeWidth=1.0;fontFamily=Times New Roman;fontSize=12;fontStyle=2;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="v_6" target="v_36">
+        <mxGeometry relative="1" as="geometry">
+          <Array as="points">
+            <mxPoint x="481" y="734" />
+            <mxPoint x="790" y="734" />
+          </Array>
+        </mxGeometry>
+      </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

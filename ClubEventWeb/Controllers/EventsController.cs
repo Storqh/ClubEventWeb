@@ -4,6 +4,7 @@ using ClubEventWeb.Models;
 using ClubEventWeb.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using QRCoder;
 
@@ -278,6 +279,7 @@ public class EventsController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [EnableRateLimiting("QrPolicy")]
     public async Task<IActionResult> CheckInQr(int eventId, string token)
     {
         var attendee = await _context.Attendees.FirstOrDefaultAsync(a => a.EventId == eventId && a.CheckInToken == token);

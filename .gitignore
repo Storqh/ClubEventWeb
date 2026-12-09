@@ -18,3 +18,8 @@
 *.db
 *.mdf
 *.ldf
+
+# Runtime logs and Office temp lock files
+**/logs/
+*.log
+~$*

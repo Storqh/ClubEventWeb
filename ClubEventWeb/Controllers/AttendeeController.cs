@@ -4,6 +4,7 @@ using ClubEventWeb.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 
 public class AttendeeController : Controller
@@ -93,6 +94,7 @@ public class AttendeeController : Controller
     // 3. POST: Xử lý lưu thông tin đăng ký của sinh viên
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [EnableRateLimiting("AuthPolicy")]
     public async Task<IActionResult> Register([Bind("EventId,FullName,StudentId,Email")] Attendee attendee)
     {
         if (User.IsInRole(AppRoles.Student))

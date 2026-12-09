@@ -1,0 +1,49 @@
+# .dockerignore for ClubEventWeb
+
+# Build artifacts
+**/bin
+**/obj
+
+# IDE/Editor
+.vs/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Git
+.git/
+.gitignore
+
+# Configuration secrets
+**/appsettings.Development.json
+**/appsettings.*.local.json
+**/secrets.json
+**/*secret*.json
+.env
+.env.*
+
+# Logs
+logs/
+*.log
+
+# User uploads
+**/wwwroot/uploads/
+
+# Test results
+TestResults/
+*.trx
+coverage/
+
+# Docker
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# NuGet
+packages/
+*.nupkg

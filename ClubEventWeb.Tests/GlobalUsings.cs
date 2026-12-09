@@ -1,0 +1,21 @@
+// Global usings for test project
+global using System;
+global using System.Collections.Generic;
+global using System.Linq;
+global using System.Threading.Tasks;
+global using System.Security.Claims;
+global using Microsoft.AspNetCore.Mvc;
+global using Microsoft.AspNetCore.Http;
+global using Microsoft.AspNetCore.Mvc.ViewFeatures;
+global using Microsoft.EntityFrameworkCore;
+global using Microsoft.AspNetCore.Identity;
+global using Moq;
+global using Xunit;
+global using FluentAssertions;
+global using AutoFixture;
+global using AutoFixture.Xunit2;
+global using ClubEventWeb.Models;
+global using ClubEventWeb.Controllers;
+global using ClubEventWeb.Services;
+global using ClubEventWeb.Options;
+global using ClubEventWeb.Tests.Helpers;
